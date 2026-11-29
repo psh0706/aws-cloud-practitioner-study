@@ -5,8 +5,9 @@
 
 ## 1일차 · 11/29(일): 클라우드 개념 (도메인 1) → [기록](daily/2026-11-29-day1.md)
 - [ ] 강의: 클라우드 소개, 글로벌 인프라 모듈 (약 1시간)
-- [ ] [도메인 1 정리](notes/domain1-cloud-concepts.md) 읽기: 6가지 이점, IaaS/PaaS/SaaS, 리전·AZ·엣지, Well-Architected 6원칙, 7R (1시간)
-- [ ] 연습 문제 Q1~Q4 (15분)
+- [x] [도메인 1 정리](notes/domain1-cloud-concepts.md) 읽기: 6가지 이점, IaaS/PaaS/SaaS, 리전·AZ·엣지, Well-Architected 6원칙, 7R (1시간)
+- [x] 연습 문제 Q1~Q4 (15분)
+- [x] (추가) [1일차 추가 문제 D1-01~33](questions/day1-extra.md)
 
 ## 2일차 · 11/30(월): 보안 및 규정 준수 (도메인 2) → [기록](daily/2026-11-30-day2.md)
 - [ ] 강의: 보안 모듈 (약 1시간)
