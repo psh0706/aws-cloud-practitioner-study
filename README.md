@@ -1,0 +1,61 @@
+# AWS Certified Cloud Practitioner (CLF-C02) 공부 기록
+
+- 시험일: **2026-12-06 (일)**
+- 기간: 7일 (2026-11-29 ~ 12-05), 하루 2~3시간
+- 원본 학습 가이드: [Claude Docs](https://claude.ai/artifact/CreJnvtgob8FQ1YgiGMBCw)
+
+## 폴더 구조
+
+```
+aws-clf-c02-study/
+├── README.md               ← 지금 보는 파일 (진행 현황)
+├── exam-overview.md        ← 시험 개요, 도메인 비중
+├── study-plan.md           ← 7일 학습 계획 (체크리스트)
+├── resources.md            ← 추천 자료, 시험 팁
+├── notes/                  ← 도메인별 요약 정리
+│   ├── domain1-cloud-concepts.md
+│   ├── domain2-security-compliance.md
+│   ├── domain3-technology-services.md
+│   └── domain4-billing-support.md
+├── daily/                  ← 하루 공부 기록 (1일 1파일)
+│   └── 2026-11-29-day1.md …
+├── questions/              ← 연습 문제와 정답
+│   ├── practice-01-15.md
+│   └── answers-01-15.md
+├── wrong-answers/          ← 오답노트 (틀린 문제 1개 = 1파일)
+│   └── README.md           ← 오답 목록 (인덱스)
+└── templates/              ← 새 파일 만들 때 복사해서 쓰기
+    ├── daily-log.md
+    ├── wrong-answer.md
+    └── question.md
+```
+
+## 사용법
+
+1. 하루 시작: `daily/` 에서 오늘 파일을 열고 계획을 확인합니다.
+2. 공부하면서 `notes/` 에 내 말로 덧붙입니다.
+3. 문제를 틀리면 `templates/wrong-answer.md` 를 복사해 `wrong-answers/` 에 저장하고, `wrong-answers/README.md` 목록에 한 줄 추가합니다.
+4. 하루 끝: `study-plan.md` 체크박스를 채우고 커밋합니다.
+
+```bash
+git add .
+git commit -m "Day 1: 클라우드 개념"
+git push
+```
+
+## 진행 현황
+
+| 일차 | 날짜 | 주제 | 완료 |
+|---|---|---|---|
+| 1 | 11/29 (일) | 클라우드 개념 (도메인 1) | ☐ |
+| 2 | 11/30 (월) | 보안 및 규정 준수 (도메인 2) | ☐ |
+| 3 | 12/01 (화) | 컴퓨팅과 스토리지 (도메인 3 전반) | ☐ |
+| 4 | 12/02 (수) | DB, 네트워크, 관리 도구 (도메인 3 후반) | ☐ |
+| 5 | 12/03 (목) | 요금과 지원 (도메인 4) + 1차 점검 | ☐ |
+| 6 | 12/04 (금) | 모의고사 1회 + 오답 정리 | ☐ |
+| 7 | 12/05 (토) | 모의고사 2회 + 마무리 | ☐ |
+
+| 모의고사 | 점수 | 메모 |
+|---|---|---|
+| 1회 | | |
+| 2회 | | 목표 80% 이상 |
