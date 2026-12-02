@@ -94,7 +94,7 @@
 
 | 이름 | 어디에 있나 | 키워드 |
 |---|---|---|
-| **Outposts** | **우리 회사 데이터 센터 안** (AWS 랙 설치) | "자사 데이터 센터에서 처리 + AWS와 같은 API·도구" |
+| **Outposts** | **우리 회사 데이터 센터 안** (AWS 랙 설치). 외우기: AWS가 **밖으로(out)** 나와 우리 건물로 | "자사 데이터 센터에서 처리 + AWS와 같은 API·도구" |
 | **Local Zones** | AWS가 **대도시 근처**에 둔 확장 거점 (AWS 시설) | "특정 도시 사용자에게 한 자릿수 밀리초 지연" |
 | **Wavelength** | **5G 통신사망** 안 | "5G 모바일 앱 초저지연" |
 
@@ -108,7 +108,7 @@
 <a id="well-architected"></a>
 ## 4. Well-Architected 프레임워크 6원칙 (기둥)
 
-외우기: **운·보·안·성·비·지**
+외우기: **운·보·안·성·비·지** 또는 영어 **CROPS + S** (Cost, Reliability, Operational excellence, Performance, Security, Sustainability)
 
 | 원칙 | 한 줄 | 키워드 |
 |---|---|---|

@@ -2,30 +2,67 @@
 
 비중이 가장 크고 범위도 넓습니다. 서비스 사용법이 아니라 "이름과 용도"를 짝짓는 수준이면 충분합니다.
 
-## 컴퓨팅
+<a id="compute"></a>
+## 컴퓨팅 (3일차, 2026-12-02 수업)
 
-| 서비스 | 용도 |
-|---|---|
-| Amazon EC2 | 가상 서버. 인스턴스 유형(범용, 컴퓨팅 최적화, 메모리 최적화 등) 선택 |
-| AWS Lambda | 서버리스. 이벤트가 있을 때만 코드 실행, 최대 15분 |
-| Amazon ECS / EKS | 컨테이너 실행 (EKS는 쿠버네티스) |
-| AWS Fargate | 서버 관리 없이 컨테이너 실행 |
-| AWS Elastic Beanstalk | 코드만 올리면 인프라 자동 구성 (PaaS) |
-| Amazon Lightsail | 간단한 웹사이트용 저렴한 가상 서버 |
-| AWS Batch | 대량 배치 작업 |
+"서버를 내가 얼마나 관리하느냐" 순서로 보기.
 
-## 스토리지
-
-| 서비스 | 유형 | 용도 |
+| 서비스 | 내가 관리하는 것 | 키워드 |
 |---|---|---|
-| Amazon S3 | 객체 | 파일·백업·정적 웹사이트. 내구성 99.999999999%(11개의 9) |
-| S3 Glacier | 객체(아카이브) | 거의 안 쓰는 데이터 장기 보관, 가장 저렴 |
-| Amazon EBS | 블록 | EC2에 붙는 디스크, 하나의 AZ 안 |
-| Amazon EFS | 파일 | 여러 EC2가 동시에 공유하는 파일 시스템 (Linux) |
-| Amazon FSx | 파일 | Windows 파일 서버, Lustre(고성능) |
-| AWS Storage Gateway | 하이브리드 | 온프레미스와 S3 연결 |
+| Amazon EC2 | OS부터 전부 | 가상 서버, 완전한 제어, 인스턴스 유형 선택 |
+| Amazon Lightsail | 간단하게 | 저렴한 **월정액** 가상 서버, 단순한 웹사이트·블로그 |
+| Amazon ECS / EKS | 컨테이너 | 컨테이너 오케스트레이션. **EKS = 쿠버네티스** |
+| AWS Fargate | 컨테이너만 | **서버 관리 없이** 컨테이너 실행 (ECS·EKS와 함께 씀) |
+| AWS Elastic Beanstalk | 코드만 | 코드 올리면 서버·로드밸런서·Auto Scaling 자동 구성 (PaaS) |
+| AWS Lambda | 함수 코드만 | **서버리스**, **이벤트** 때만 실행, **최대 15분**, 실행 시간만 과금 |
+| AWS Batch | 작업 정의만 | 대량 배치 작업 |
 
-**S3 스토리지 클래스**: Standard → Intelligent-Tiering(자동 이동) → Standard-IA / One Zone-IA(가끔 접근) → Glacier Instant / Flexible / Deep Archive(아카이브). 아래로 갈수록 저장 비용은 싸고 꺼내는 비용과 시간이 늘어납니다.
+**EC2 인스턴스 유형**: 범용(웹서버) / 컴퓨팅 최적화(고성능 연산, 게임 서버) / **메모리 최적화(인메모리 DB, SAP HANA, 대용량 캐시)** / 스토리지 최적화(대용량 로컬 I/O) / 가속 컴퓨팅(GPU, ML)
+
+### 수업 중 질문 정리
+- **도커 vs 쿠버네티스**: 도커 = 앱을 **컨테이너 박스 하나로 포장**하고 실행하는 도구. 쿠버네티스 = 그 박스 **수백 개를 관리**하는 오픈소스 도구(띄우기, 죽으면 다시 살리기, 개수 늘리기). 박스 vs 항구 물류 관제 시스템.
+- **쿠버네티스**: 구글이 만든 오픈소스 업계 표준이라 어디서나 똑같이 동작. "이미 쿠버네티스 사용 / 오픈소스 / 다른 환경과 호환" → **EKS**
+- **Fargate vs ECS/EKS**: 층이 다름. ECS/EKS = 지휘자(어디에 몇 개 띄울지), EC2 또는 Fargate = 컨테이너가 올라갈 땅. "ECS + Fargate"처럼 같이 씀. 이미지 저장소는 **ECR**.
+- **Elastic Beanstalk vs Lambda**: Beanstalk은 **진짜 EC2를 만들어 24시간 켜 둠**(요청 없어도 EC2 요금), 항상 떠 있는 웹앱용. Lambda는 서버가 안 보이고 **이벤트 때만 잠깐 실행**, 밀리초 과금, 최대 15분, 짧고 가끔 일어나는 작업용.
+
+관련 오답:
+- [인메모리 DB는 메모리 최적화 인스턴스](../wrong-answers/2026-12-02-d3-memory-optimized.md)
+
+---
+
+<a id="storage"></a>
+## 스토리지 (3일차, 2026-12-02 수업)
+
+| 서비스 | 유형 | 비유 | 키워드 |
+|---|---|---|---|
+| Amazon EBS | 블록 | EC2에 꽂는 외장 SSD | EC2 1대에 붙음, **같은 AZ 안**, 스냅샷 백업, EC2 꺼도 데이터 유지 |
+| 인스턴스 스토어 | 블록 | EC2 서버 본체 안의 디스크 | 빠르지만 **중지·종료 시 데이터 사라짐** (임시 캐시용) |
+| Amazon EFS | 파일 | AWS 안의 공유 폴더 | **여러 Linux EC2가 동시에**, 용량 자동 증가 |
+| Amazon FSx | 파일 | Windows 공유 폴더 | **Windows** 파일 서버(SMB), Lustre(고성능 HPC) |
+| Amazon S3 | 객체 | 프로그램용 클라우드 드라이브 | URL/API로 넣고 꺼냄, 버킷·객체, 정적 웹사이트, 내구성 11개의 9 |
+| AWS Storage Gateway | 하이브리드 | 다리 | **온프레미스 ↔ S3** 연결, 기존 앱 그대로 |
+
+공유 파일 시스템: **Linux = EFS, Windows = FSx**
+
+### S3 스토리지 클래스 (= 같은 S3 안의 요금제)
+내구성(11개의 9)은 모두 같고, 다른 것은 ① 저장 요금 ② 꺼낼 때 요금·속도 ③ AZ 개수.
+
+| 클래스 | 언제 |
+|---|---|
+| Standard | 자주 접근 |
+| Intelligent-Tiering | **접근 패턴을 모를 때**. 30일 안 쓴 객체는 싼 칸으로, 다시 쓰면 올림 (객체당 소액 모니터링비) |
+| Standard-IA | 가끔 접근, 여러 AZ |
+| One Zone-IA | 가끔 접근 + AZ 하나 (다시 만들 수 있는 데이터) |
+| Glacier Instant Retrieval | 아카이브인데 밀리초로 꺼냄 |
+| Glacier Flexible Retrieval | 꺼내는 데 분~시간 |
+| Glacier Deep Archive | **가장 저렴**, 12시간 안팎, 7~10년 규제 보관 |
+
+- **S3 수명 주기(Lifecycle) 정책**: "90일 지나면 Glacier로"처럼 **날짜 기준** 자동 이동. (Intelligent-Tiering은 **접근 패턴** 기준)
+
+관련 오답:
+- [Windows 공유 파일 서버는 FSx](../wrong-answers/2026-12-02-d3-fsx-windows.md)
+
+---
 
 ## 데이터베이스와 분석
 

@@ -13,15 +13,20 @@
 |---|---|---|---|---|---|
 | 2026-11-29 | 1 | 고가용성은 엣지 로케이션이 아니라 여러 AZ | [2026-11-29-d1-edge-vs-az-ha.md](2026-11-29-d1-edge-vs-az-ha.md) | [글로벌 인프라](../notes/domain1-cloud-concepts.md#global-infra) | ☑ |
 | 2026-11-29 | 1 | "CDN"이 아니라 서비스 이름 CloudFront로 답하기 | [2026-11-29-d1-cdn-cloudfront.md](2026-11-29-d1-cdn-cloudfront.md) | [글로벌 인프라](../notes/domain1-cloud-concepts.md#global-infra) | ☑ |
-| 2026-11-29 | 1 | 회사 데이터 센터 안의 AWS는 Outposts | [2026-11-29-d1-outposts-vs-local-zones.md](2026-11-29-d1-outposts-vs-local-zones.md) | [글로벌 인프라](../notes/domain1-cloud-concepts.md#global-infra) | ☐ |
+| 2026-11-29 | 1 | 회사 데이터 센터 안의 AWS는 Outposts | [2026-11-29-d1-outposts-vs-local-zones.md](2026-11-29-d1-outposts-vs-local-zones.md) | [글로벌 인프라](../notes/domain1-cloud-concepts.md#global-infra) | ☐ (12/02 또 틀림 ⚠️) |
 | 2026-11-29 | 1 | 안 쓰는 리소스 끄기는 비용 최적화 | [2026-11-29-d1-cost-vs-sustainability.md](2026-11-29-d1-cost-vs-sustainability.md) | [Well-Architected 6원칙](../notes/domain1-cloud-concepts.md#well-architected) | ☑ |
 | 2026-11-29 | 1 | 2개 선택 문제에 1개만 고름 (지속 가능성 실천) | [2026-11-29-d1-multi-select-sustainability.md](2026-11-29-d1-multi-select-sustainability.md) | [Well-Architected 6원칙](../notes/domain1-cloud-concepts.md#well-architected) | ☑ |
-| 2026-11-29 | 1 | 고가용성·확장성·탄력성은 Well-Architected 원칙 이름이 아님 | [2026-11-29-d1-pillar-names.md](2026-11-29-d1-pillar-names.md) | [Well-Architected 6원칙](../notes/domain1-cloud-concepts.md#well-architected) | ☐ |
+| 2026-11-29 | 1 | 고가용성·확장성·탄력성은 Well-Architected 원칙 이름이 아님 | [2026-11-29-d1-pillar-names.md](2026-11-29-d1-pillar-names.md) | [Well-Architected 6원칙](../notes/domain1-cloud-concepts.md#well-architected) | ☐ (12/02 또 틀림 ⚠️) |
 | 2026-11-29 | 1 | 관리형 서비스(RDS)로 옮기면 Replatform | [2026-11-29-d1-rehost-vs-replatform.md](2026-11-29-d1-rehost-vs-replatform.md) | [마이그레이션 7R](../notes/domain1-cloud-concepts.md#migration) | ☑ |
-| 2026-11-29 | 1 | 운영 중인 DB를 다운타임 없이 옮기면 DMS | [2026-11-29-d1-dms-vs-snowball.md](2026-11-29-d1-dms-vs-snowball.md) | [데이터 이전](../notes/domain1-cloud-concepts.md#migration) | ☐ |
+| 2026-11-29 | 1 | 운영 중인 DB를 다운타임 없이 옮기면 DMS | [2026-11-29-d1-dms-vs-snowball.md](2026-11-29-d1-dms-vs-snowball.md) | [데이터 이전](../notes/domain1-cloud-concepts.md#migration) | ☑ (12/02) |
+| 2026-12-02 | 2 | 설정 변경 이력·규칙 위반은 Config (2번 틀림) | [2026-12-02-d2-config-vs-cloudtrail.md](2026-12-02-d2-config-vs-cloudtrail.md) | [감사와 규정 준수](../notes/domain2-security-compliance.md#audit) | ☐ |
+| 2026-12-02 | 2 | 전용 하드웨어 키 관리는 CloudHSM | [2026-12-02-d2-cloudhsm-vs-kms.md](2026-12-02-d2-cloudhsm-vs-kms.md) | [보안 서비스 구분](../notes/domain2-security-compliance.md#security-services) | ☐ |
+| 2026-12-02 | 2 | 보안 결과 모아 보기는 Security Hub | [2026-12-02-d2-security-hub-vs-trusted-advisor.md](2026-12-02-d2-security-hub-vs-trusted-advisor.md) | [보안 서비스 구분](../notes/domain2-security-compliance.md#security-services) | ☐ |
+| 2026-12-02 | 3 | 인메모리 DB는 메모리 최적화 인스턴스 | [2026-12-02-d3-memory-optimized.md](2026-12-02-d3-memory-optimized.md) | [컴퓨팅](../notes/domain3-technology-services.md#compute) | ☑ |
+| 2026-12-02 | 3 | Windows 공유 파일 서버는 FSx | [2026-12-02-d3-fsx-windows.md](2026-12-02-d3-fsx-windows.md) | [스토리지](../notes/domain3-technology-services.md#storage) | ☑ |
 
 ## 도메인별 오답 수
 
 | 도메인 1 | 도메인 2 | 도메인 3 | 도메인 4 |
 |---|---|---|---|
-| 8 | 0 | 0 | 0 |
+| 8 | 3 | 2 | 0 |
