@@ -64,41 +64,147 @@
 
 ---
 
-## 데이터베이스와 분석
+<a id="database"></a>
+## 데이터베이스 (4일차, 2026-12-03 수업)
 
-| 서비스 | 용도 |
+**관계형** = 엑셀처럼 행·열이 정해진 표 (SQL). **NoSQL** = 정해진 표 없이 "키 → 값"을 빠르게.
+
+| 서비스 | 한 줄 | 시험 키워드 |
+|---|---|---|
+| Amazon RDS | MySQL·PostgreSQL·Oracle·SQL Server를 AWS가 관리 | 관리형 관계형 DB, 패치·백업 자동 |
+| Amazon Aurora | AWS가 만든 **MySQL·PostgreSQL 호환** 관계형 DB | MySQL보다 **최대 5배** 빠름, **6개 복사본 / 3개 AZ** |
+| Amazon DynamoDB | 서버리스 NoSQL (키-값) | **한 자릿수 밀리초**, 서버 관리 없음, 규모 무제한 |
+| Amazon ElastiCache | 인메모리 캐시 (Redis, Memcached) | DB 앞에 두고 **자주 읽는 데이터 빠르게**, DB 부하 감소 |
+| Amazon Redshift | 데이터 웨어하우스 | **대용량 분석**, 과거 데이터 리포트·BI |
+| Amazon DocumentDB | 문서 DB | **MongoDB 호환** |
+| Amazon Neptune | 그래프 DB | **관계**: 소셜 네트워크, 추천, **사기 탐지**, 친구의 친구 |
+
+비유: RDS = 매장 계산대 장부, Redshift = 본사 분석실, ElastiCache = 계산대 옆 자주 묻는 가격표 메모.
+
+### RDS 다중 AZ vs 읽기 전용 복제본
+| | 다중 AZ (Multi-AZ) | 읽기 전용 복제본 (Read Replica) |
+|---|---|---|
+| 목적 | **장애 대비 (고가용성)** | **읽기 성능** 향상 |
+| 동작 | 다른 AZ의 대기 DB가 평소엔 쉬다가 장애 시 자동 전환 | 복사본이 읽기 요청을 나눠 받음 |
+
+- 1일차 연결: 온프레미스 MySQL → RDS = **Replatform**, 운영 중 DB 이전 도구 = **DMS**
+
+관련 오답:
+- [MySQL 호환 + 고성능 + 3 AZ는 Aurora](../wrong-answers/2026-12-03-d3-aurora-vs-rds.md)
+- [읽기 성능은 읽기 전용 복제본, 다중 AZ는 장애 대비](../wrong-answers/2026-12-03-d3-read-replica-vs-multi-az.md)
+- [관계·사기 탐지는 그래프 DB Neptune](../wrong-answers/2026-12-03-d3-neptune-graph.md)
+
+---
+
+<a id="network"></a>
+## VPC와 네트워크 보안 (4일차)
+
+비유: VPC = 아파트 단지.
+
+| 용어 | 비유 | 뜻 |
+|---|---|---|
+| VPC | 아파트 단지 전체 | 격리된 내 네트워크 (리전 단위) |
+| 서브넷 | 단지 안의 동 | VPC를 쪼갠 구역, **AZ 하나**에 속함 |
+| 퍼블릭 서브넷 | 큰길가 상가동 | 인터넷과 직접 통함 (웹 서버) |
+| 프라이빗 서브넷 | 안쪽 주거동 | 인터넷에서 직접 못 들어옴 (**DB**) |
+| 인터넷 게이트웨이 | 단지 정문 | VPC ↔ 인터넷 출입구 |
+| NAT 게이트웨이 | 주민용 쪽문 (나가기만) | 프라이빗 서브넷이 **밖으로 나가는 것만** |
+
+| | 보안 그룹 | 네트워크 ACL |
+|---|---|---|
+| 비유 | 각 **집 현관** 도어락 (들어온 사람 얼굴을 기억) | **동 입구** 경비실 |
+| 단위 | **인스턴스** | **서브넷** |
+| 규칙 | **허용만** | **허용 + 거부** |
+| 상태 | **상태 저장**: 들어온 요청의 응답은 자동으로 나감 | **상태 비저장**: 나가는 규칙도 따로 |
+
+- "특정 IP **차단**" → 거부 규칙이 있는 **NACL**
+- "아웃바운드 규칙 없이도 응답이 나감" → **보안 그룹**
+
+관련 오답:
+- [응답이 자동으로 나가는 건 보안 그룹 (stateful)](../wrong-answers/2026-12-03-d3-security-group-stateful.md)
+
+---
+
+<a id="delivery"></a>
+## 트래픽 전달과 연결 (4일차)
+
+사용자가 `www.shop.com`에 접속하는 길: **Route 53 → CloudFront → ELB → EC2 (Auto Scaling)**
+
+| 서비스 | 비유 | 키워드 |
+|---|---|---|
+| Route 53 | 주소 안내소 | DNS, 도메인 **등록**, 헬스 체크, **리전 간 장애 조치(DNS)** |
+| CloudFront | 동네 택배 보관함 | CDN, **엣지 로케이션 캐시**, 정적 콘텐츠·동영상 |
+| ELB | 식당 입구 안내 직원 | 여러 EC2(여러 AZ)에 **분산**, 고장 난 곳 제외 |
+| EC2 Auto Scaling | 직원 자동 증감 | 수요에 따라 **EC2 수 자동 조절** |
+| Global Accelerator | AWS 전용 고속도로 | **캐시 안 함**, 글로벌 사용자, **TCP/UDP**(게임), **고정 IP** |
+
+### 회사(온프레미스) ↔ AWS 연결
+| | Site-to-Site VPN | Direct Connect |
+|---|---|---|
+| 길 | 공용 인터넷 위 **암호화 터널** | **전용 물리 회선** |
+| 준비 | 몇 분~몇 시간, 저렴 | 몇 주, 비쌈 |
+| 키워드 | 빠르게, 저렴, 암호화 | **일관된 성능·대역폭**, 인터넷 안 거침 |
+
+- "회사 데이터센터"가 나오면 **Direct Connect 또는 VPN**. Global Accelerator는 **일반 사용자 ↔ 앱**.
+
+관련 오답:
+- [회사 ↔ AWS 전용선은 Direct Connect](../wrong-answers/2026-12-03-d3-direct-connect-vs-global-accelerator.md)
+
+---
+
+<a id="management"></a>
+## 모니터링·관리·앱 연결 (4일차)
+
+| 서비스 | 비유 | 용도 |
+|---|---|---|
+| Amazon CloudWatch | 계기판 + 경보기 | 지표·로그, **알람** |
+| AWS CloudTrail | CCTV | **누가** 어떤 API를 호출했나 |
+| AWS Config | 설정 변경 일기장 | 설정 **이력**, 규칙 준수 |
+| AWS CloudFormation | 건축 설계도 | **IaC**, 템플릿(JSON/YAML)으로 반복 배포 |
+| AWS Systems Manager | 원격 관리실 | 여러 서버 **패치**·명령 일괄 실행, Parameter Store |
+| AWS Trusted Advisor | 건강검진 결과표 | 비용·성능·보안·내결함성·서비스 한도 권장사항 |
+| AWS Health Dashboard | AWS 공지판 | **AWS 쪽** 장애·점검이 내 리소스에 주는 영향 |
+
+- CloudFormation = 설계도를 **내가 다** 정의 / Elastic Beanstalk = **코드만** 주면 알아서 구성
+
+| 앱 연결 | 비유 | 키워드 |
+|---|---|---|
+| Amazon SQS | 번호표 **대기열** | 메시지를 쌓아 두고 **꺼내 감**, 앱 분리 |
+| Amazon SNS | **단체 문자** | 여러 구독자에게 **푸시** (이메일, SMS, Lambda) |
+| Amazon EventBridge | 이벤트 교환대 | "이 일이 생기면 저걸 실행", 스케줄 |
+| AWS Step Functions | 작업 순서도 | 여러 단계를 워크플로로 |
+| CodeCommit·CodeBuild·CodeDeploy·CodePipeline | | CI/CD |
+
+외우기: SQS의 Q = **Queue**(꺼내 감), SNS의 N = **Notification**(밀어 줌)
+
+---
+
+<a id="analytics-ai"></a>
+## 분석 · AI/ML (4일차)
+
+| 분석 | 용도 |
 |---|---|
-| Amazon RDS | 관리형 관계형 DB (MySQL, PostgreSQL 등) |
-| Amazon Aurora | AWS가 만든 고성능 관계형 DB |
-| Amazon DynamoDB | 서버리스 NoSQL (키-값), 밀리초 응답 |
-| Amazon Redshift | 데이터 웨어하우스, 대용량 분석 |
-| Amazon ElastiCache | 인메모리 캐시 (Redis, Memcached) |
-| Amazon Athena | S3 데이터를 SQL로 바로 조회 |
-| Amazon Kinesis | 실시간 스트리밍 데이터 |
-| AWS Glue | ETL(데이터 추출·변환) |
-| Amazon QuickSight | BI 대시보드 |
+| Amazon Athena | **S3 파일을 SQL로 바로** 조회 (서버리스) |
+| Amazon Kinesis | **실시간 스트리밍** (클릭 로그, IoT) |
+| AWS Glue | **ETL**, 데이터 카탈로그 |
+| Amazon QuickSight | **BI 대시보드**, 시각화 |
+| Amazon EMR | 빅데이터 (Hadoop, Spark) |
+| Amazon Redshift | 데이터 웨어하우스 |
 
-## 네트워크와 콘텐츠 전송
-- **VPC**: 나만의 격리된 네트워크. 퍼블릭/프라이빗 서브넷, 인터넷 게이트웨이, NAT 게이트웨이.
-- **보안 그룹**(인스턴스 단위, 허용 규칙만, 상태 유지) vs **네트워크 ACL**(서브넷 단위, 허용·거부, 상태 비저장).
-- **Route 53**: DNS. **CloudFront**: CDN(엣지 로케이션 캐시). **Global Accelerator**: AWS 글로벌 망으로 성능 향상.
-- **ELB**: 트래픽 분산. **Auto Scaling**: 수요에 따라 EC2 수 자동 조절.
-- **Direct Connect**: 온프레미스와 AWS 간 전용선. **Site-to-Site VPN**: 인터넷을 통한 암호화 연결.
-
-## 관리, 개발, 기타
-
-| 서비스 | 용도 |
-|---|---|
-| Amazon CloudWatch | 지표·로그 모니터링, 알람 |
-| AWS CloudFormation | 인프라를 코드로(IaC) 템플릿 배포 |
-| AWS Systems Manager | 다수 서버 운영·패치 관리 |
-| AWS Trusted Advisor | 비용·성능·보안·내결함성·서비스 한도 권장사항 |
-| Amazon SQS / SNS | 메시지 대기열 / 알림 발송(푸시) |
-| Amazon EventBridge | 이벤트 기반 연결 |
-| AWS CodeCommit·CodeBuild·CodeDeploy·CodePipeline | CI/CD |
-| Amazon SageMaker | ML 모델 학습·배포 |
-| Amazon Bedrock | 생성형 AI 기반 모델 사용 |
-| Rekognition / Comprehend / Polly / Transcribe / Translate / Lex | 이미지 분석 / 텍스트 분석 / 텍스트→음성 / 음성→텍스트 / 번역 / 챗봇 |
+| AI/ML | 용도 | 힌트 |
+|---|---|---|
+| Amazon SageMaker | ML 모델 **직접** 만들고 학습·배포 | |
+| Amazon Bedrock | **생성형 AI 기반 모델**을 API로 | 기반암 = foundation |
+| Amazon Q | 업무용 생성형 AI 비서 | |
+| Amazon Rekognition | **이미지·영상** 분석 | recognition |
+| Amazon Textract | 문서에서 **글자·표 추출** | text + extract |
+| Amazon Comprehend | 텍스트 **감정·의미** 분석 | 이해하다 |
+| Amazon Polly | **텍스트 → 음성** | 앵무새는 말한다 |
+| Amazon Transcribe | **음성 → 텍스트** | 받아쓰기 |
+| Amazon Translate | 번역 | |
+| Amazon Lex | **챗봇** | |
+| Amazon Kendra | 사내 문서 **검색** | |
+| Amazon Personalize | **추천** | |
 
 ## 내 메모
 - 

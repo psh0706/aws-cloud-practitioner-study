@@ -23,10 +23,11 @@
 - [x] (추가) [2·3일차 수업 문제 + D23-01~12](questions/day2-3-extra.md) (12/02에 2·3일차 한 번에)
 
 ## 4일차 · 12/02(수): DB, 네트워크, 관리 도구 (도메인 3 후반) → [기록](daily/2026-12-02-day4.md)
-- [ ] 강의: 데이터베이스, 네트워크, 모니터링 모듈 (약 1시간)
-- [ ] RDS / Aurora / DynamoDB / Redshift 구분, VPC·보안 그룹 vs NACL, CloudFront·Route 53·ELB
-- [ ] CloudWatch, CloudFormation, Trusted Advisor, AI/ML 서비스 이름과 용도
-- [ ] 연습 문제 Q11~Q13
+- [ ] 강의: 데이터베이스, 네트워크, 모니터링 모듈 (약 1시간) → 12/03 1:1 수업으로 대체
+- [x] RDS / Aurora / DynamoDB / Redshift 구분, VPC·보안 그룹 vs NACL, CloudFront·Route 53·ELB
+- [x] CloudWatch, CloudFormation, Trusted Advisor, AI/ML 서비스 이름과 용도
+- [x] 연습 문제 Q11~Q13
+- [x] (추가) [4일차 수업 문제 + D4-01~12](questions/day4-extra.md) (12/03에 진행, 42/50)
 
 ## 5일차 · 12/03(목): 요금과 지원 (도메인 4) + 1차 점검 → [기록](daily/2026-12-03-day5.md)
 - [ ] 강의: 요금·지원 모듈 (약 40분)
