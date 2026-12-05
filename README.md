@@ -2,6 +2,7 @@
 
 - 시험일: **2026-12-06 (일)**
 - 기간: 7일 (2026-11-29 ~ 12-05), 하루 2~3시간
+- **시험 직전 최종 암기본: [final/CLF-C02-final-cheatsheet.pdf](final/CLF-C02-final-cheatsheet.pdf)**
 - 원본 학습 가이드: [Claude Docs](https://claude.ai/artifact/CreJnvtgob8FQ1YgiGMBCw)
 
 ## 폴더 구조

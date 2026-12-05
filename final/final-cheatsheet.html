@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>CLF-C02 최종 암기본</title>
+<style>
+@font-face{font-family:K;src:url(NotoSansKR-400.ttf);font-weight:400}
+@font-face{font-family:K;src:url(NotoSansKR-700.ttf);font-weight:700}
+@page{size:100mm 190mm;margin:5mm 4.5mm 6mm}
+*{box-sizing:border-box}
+body{font-family:K,sans-serif;font-size:8.6pt;line-height:1.42;color:#16222a;margin:0}
+h1{font-size:13pt;margin:0 0 1mm;color:#0f5e63}
+h2{font-size:10.5pt;margin:4mm 0 1.5mm;padding:1mm 2mm;background:#0f5e63;color:#fff;border-radius:1.5mm;break-after:avoid}
+h2.hot{background:#b4540a}
+h3{font-size:9pt;margin:3mm 0 1mm;color:#0f5e63;break-after:avoid}
+p{margin:0 0 1.5mm}
+.sub{color:#5b6b75;font-size:7.8pt}
+table{width:100%;border-collapse:collapse;margin-bottom:1mm}
+td,th{border-bottom:.2mm solid #dbe3e7;padding:.8mm 1mm;vertical-align:top;text-align:left}
+th{font-size:7.4pt;color:#5b6b75;font-weight:400}
+tr{break-inside:avoid}
+td.a{font-weight:700;color:#0f5e63;width:40%}
+tr.w td:first-child{border-left:.8mm solid #b4540a;padding-left:1.5mm}
+.card{border:.3mm solid #e8c9a8;background:#fdf6ee;border-radius:1.5mm;padding:1.6mm 2mm;margin-bottom:1.6mm;break-inside:avoid}
+.card .t{font-weight:700;color:#b4540a}
+.card .x{font-size:7.9pt}
+b.o{color:#0f5e63}
+b.r{color:#b4540a}
+.big{font-size:10pt;font-weight:700;color:#0f5e63}
+.note{font-size:7.6pt;color:#5b6b75;margin-top:.5mm}
+ul{margin:0 0 1.5mm;padding-left:4mm}
+li{margin-bottom:.4mm}
+</style></head><body>
+
+<h1>CLF-C02 최종 암기본</h1>
+<p class="sub">시험 2026-12-06(일) · 65문항 90분 · 700/1000 합격 · 비중 D1 24% / D2 30% / D3 34% / D4 12%<br>주황 줄 = 내가 틀린 적 있는 것. 정답 쪽(오른쪽)을 손가락으로 가리고 읽어도 좋아요.</p>
+
+<h2 class="hot">0. 반복해서 틀린 것 (먼저 3번 읽기)</h2>
+
+<div class="card"><div class="t">① Well-Architected 6원칙 (4번 틀림)</div>
+<div class="big">운영 우수성 · 보안 · 안정성 · 성능 효율성 · 비용 최적화 · 지속 가능성</div>
+<div class="x">외우기 <b>"운보안 성비지"</b>. 자꾸 빠지는 건 <b class="r">성능 효율성, 비용 최적화</b>. 지속 가능성은 <b>진짜 원칙</b>. 고가용성·확장성·탄력성·민첩성은 <b class="r">원칙 아님</b>(함정 보기).<br>유휴 서버 끄기 = 비용 최적화 / 탄소·에너지·활용률 = 지속 가능성 / 맞는 인스턴스 유형 = 성능 효율성</div></div>
+
+<div class="card"><div class="t">② CloudHSM vs KMS (2번 틀림)</div>
+<div class="x"><b>전용 하드웨어 · 단일 테넌트 · 다른 고객과 공유 안 함 · FIPS 140 Level 3</b> → <b class="o">CloudHSM</b> (HSM = <b>H</b>ardware). 그 외 평범한 암호화 키 관리 → <b class="o">KMS</b>.</div></div>
+
+<div class="card"><div class="t">③ Aurora</div>
+<div class="x"><b>MySQL·PostgreSQL 호환</b> + MySQL보다 최대 <b>5배</b> 빠름 + <b>6개 복사본 / 3개 AZ</b> → <b class="o">Aurora</b>. 그냥 MySQL을 관리형으로 = RDS for MySQL.</div></div>
+
+<div class="card"><div class="t">④ 보안 그룹 = stateful, NACL = stateless</div>
+<div class="x"><b class="o">보안 그룹</b>: 인스턴스 단위, <b>허용만</b>, 들어온 요청의 응답은 <b>자동으로 나감</b> (현관 도어락이 얼굴 기억).<br><b class="o">NACL</b>: 서브넷 단위, <b>허용+거부</b>(특정 IP 차단), 나가는 규칙도 따로 (동 입구 경비실).</div></div>
+
+<div class="card"><div class="t">⑤ 읽기 전용 복제본 vs 다중 AZ</div>
+<div class="x"><b>읽기가 많아 느림</b> → <b class="o">읽기 전용 복제본</b> (+ ElastiCache).<br><b>장애 시 자동 전환·고가용성</b> → <b class="o">다중 AZ</b> (대기 DB는 평소 요청 안 받음).</div></div>
+
+<div class="card"><div class="t">⑥ Neptune</div>
+<div class="x"><b>관계 · 소셜 네트워크 · 친구의 친구 · 추천 · 사기 탐지</b> → <b class="o">Neptune (그래프 DB)</b>. DynamoDB는 키→값 빠르게, 연결 따라가기 못함.</div></div>
+
+<div class="card"><div class="t">⑦ Config vs CloudTrail (2번 틀림)</div>
+<div class="x">"<b>누가</b> 했나, API 호출" → <b class="o">CloudTrail</b> (CCTV).<br>"설정 <b>변경 이력</b>, 규칙 <b>위반</b>, 규정 준수" → <b class="o">Config</b> (설정 일기장).<br>CPU·지표·알람 → CloudWatch.</div></div>
+
+<div class="card"><div class="t">⑧ Security Hub vs Trusted Advisor</div>
+<div class="x">여러 <b>보안 서비스 결과를 한곳에 모아</b> → <b class="o">Security Hub</b>.<br><b>비용·성능·보안·내결함성·서비스 한도</b> 권장사항 체크리스트 → <b class="o">Trusted Advisor</b>.</div></div>
+
+<div class="card"><div class="t">⑨ Outposts vs Local Zones (3번 틀림)</div>
+<div class="x"><b>우리 회사 데이터 센터 안</b>에 AWS 랙 + 같은 API → <b class="o">Outposts</b> (AWS가 out, 밖으로 나와 우리 건물로).<br>AWS가 <b>대도시 근처</b>에 둔 거점, 한 자릿수 ms → <b class="o">Local Zones</b>. 5G → Wavelength.</div></div>
+
+<div class="card"><div class="t">⑩ DMS vs Snowball</div>
+<div class="x"><b>운영 중인 DB</b>, 다운타임 최소 → <b class="o">DMS</b>. 수십 TB~PB, 인터넷 느림, 장비 택배 → <b class="o">Snowball</b>.</div></div>
+
+<div class="card"><div class="t">⑪ Replatform vs Rehost</div>
+<div class="x">자체 MySQL → <b>RDS</b>(관리형으로 살짝) → <b class="o">Replatform</b>. EC2에 그대로 → Rehost.</div></div>
+
+<div class="card"><div class="t">⑫ CloudFront · 고가용성 · 2개 선택</div>
+<div class="x">"CDN"은 보기에 <b class="o">CloudFront</b>로 나옴. 고가용성 = <b class="o">여러 AZ</b> (엣지 아님). 리전 장애 = 여러 리전.<br>"<b>(2개 선택)</b>"은 보기 읽기 전에 개수부터 확인.</div></div>
+
+<h2>1. 클라우드 개념 (24%)</h2>
+<h3>6가지 이점</h3>
+<table>
+<tr><td>초기 투자 없이, 쓴 만큼</td><td class="a">CapEx → 변동 비용(OpEx)</td></tr>
+<tr><td>AWS가 커서 더 싸다, 가격 인하</td><td class="a">규모의 경제</td></tr>
+<tr><td>수요 예측 불가, 늘렸다 줄였다</td><td class="a">용량 추측 불필요</td></tr>
+<tr><td>몇 분 만에, 빠르게 실험</td><td class="a">속도와 민첩성</td></tr>
+<tr><td>랙·전원·냉각 대신 비즈니스에 집중</td><td class="a">데이터 센터 운영 비용 제거</td></tr>
+<tr><td>전 세계에 몇 분 만에</td><td class="a">글로벌 배포</td></tr>
+</table>
+<h3>서비스·배포 모델</h3>
+<table>
+<tr><td>OS 패치까지 내가 (EC2)</td><td class="a">IaaS</td></tr>
+<tr><td>코드만 (Elastic Beanstalk)</td><td class="a">PaaS</td></tr>
+<tr><td>완성품 사용</td><td class="a">SaaS</td></tr>
+<tr><td>사내 데이터 센터 + AWS 연결</td><td class="a">하이브리드</td></tr>
+</table>
+<h3>글로벌 인프라</h3>
+<table>
+<tr><td>크기 순서</td><td class="a">리전 &gt; AZ &gt; 데이터 센터 (엣지 따로)</td></tr>
+<tr><td>리전 선택 시 가장 먼저</td><td class="a">규정 준수 (→ 거리, 서비스 유무, 요금)</td></tr>
+<tr class="w"><td>고가용성, DC 하나 죽어도</td><td class="a">여러 AZ</td></tr>
+<tr><td>재해 복구, 리전 전체 장애</td><td class="a">여러 리전</td></tr>
+<tr class="w"><td>캐시, 전 세계 빠른 전달, CDN</td><td class="a">엣지 로케이션 + CloudFront</td></tr>
+<tr class="w"><td>회사 건물 안의 AWS</td><td class="a">Outposts</td></tr>
+<tr><td>대도시 사용자 한 자릿수 ms</td><td class="a">Local Zones</td></tr>
+<tr><td>5G 초저지연</td><td class="a">Wavelength</td></tr>
+</table>
+<h3>Well-Architected 6원칙 키워드</h3>
+<table>
+<tr><td>자동화, 작게 자주 변경, 롤백, 운영 절차 개선</td><td class="a">운영 우수성</td></tr>
+<tr><td>최소 권한, 암호화, 추적</td><td class="a">보안</td></tr>
+<tr><td>장애 자동 복구, 수평 확장</td><td class="a">안정성</td></tr>
+<tr class="w"><td>맞는 리소스 유형·크기, 서버리스, 새 기술 실험</td><td class="a">성능 효율성</td></tr>
+<tr class="w"><td>유휴 리소스 끄기, 낭비 제거, 비용 측정</td><td class="a">비용 최적화</td></tr>
+<tr class="w"><td>탄소, 에너지, 활용률 높이기, 관리형</td><td class="a">지속 가능성</td></tr>
+</table>
+<h3>마이그레이션 7R · CAF · 데이터 이전</h3>
+<table>
+<tr><td>코드 변경 없이 EC2로 (lift and shift)</td><td class="a">Rehost</td></tr>
+<tr class="w"><td>관리형(RDS, Beanstalk)으로 살짝</td><td class="a">Replatform</td></tr>
+<tr><td>클라우드에 맞게 새로 설계</td><td class="a">Refactor</td></tr>
+<tr><td>버리고 SaaS 구매</td><td class="a">Repurchase</td></tr>
+<tr><td>없앰 / 그대로 둠 / VMware 통째로</td><td class="a">Retire / Retain / Relocate</td></tr>
+<tr><td>CAF 6관점</td><td class="a">비즈니스·인력·거버넌스 / 플랫폼·보안·운영</td></tr>
+<tr><td>CAF: 교육, 조직 변화</td><td class="a">인력(People)</td></tr>
+<tr><td>CAF: 위험 관리, 규칙</td><td class="a">거버넌스</td></tr>
+<tr><td>수십 TB, 인터넷 느림, 오프라인</td><td class="a">Snowball (Snow Family)</td></tr>
+<tr class="w"><td>운영 중인 DB, 다운타임 최소</td><td class="a">DMS</td></tr>
+</table>
+
+<h2>2. 보안과 규정 준수 (30%)</h2>
+<h3>공동 책임 모델</h3>
+<p><b>AWS = 클라우드 "의" 보안, 고객 = 클라우드 "안의" 보안.</b> 관리형(EC2→RDS→Lambda)일수록 AWS 몫이 늘지만 <b>데이터와 권한은 항상 고객</b>.</p>
+<table>
+<tr><td>물리 보안, 하드웨어, 하이퍼바이저, 디스크 폐기</td><td class="a">AWS</td></tr>
+<tr><td>RDS·Lambda의 OS·엔진 패치</td><td class="a">AWS</td></tr>
+<tr><td>EC2 게스트 OS 패치, 앱</td><td class="a">고객</td></tr>
+<tr><td>데이터, 암호화 설정, IAM, 보안 그룹, S3 공개</td><td class="a">고객</td></tr>
+</table>
+<h3>IAM · 계정</h3>
+<table>
+<tr><td>루트 사용자 첫 조치</td><td class="a">MFA 켜고 평소엔 안 씀</td></tr>
+<tr><td>지원 플랜 변경, 계정 해지</td><td class="a">루트 사용자만</td></tr>
+<tr><td>EC2가 S3 접근, 임시 자격 증명</td><td class="a">IAM 역할</td></tr>
+<tr><td>여러 명에게 같은 권한</td><td class="a">IAM 그룹</td></tr>
+<tr><td>허용/거부 JSON 문서</td><td class="a">IAM 정책</td></tr>
+<tr><td>필요한 권한만</td><td class="a">최소 권한 원칙</td></tr>
+<tr><td>여러 계정 SSO</td><td class="a">IAM Identity Center</td></tr>
+<tr><td>여러 계정 청구서 하나로</td><td class="a">Organizations 통합 결제</td></tr>
+<tr><td>계정별 권한 상한, 서비스·리전 차단</td><td class="a">Organizations SCP</td></tr>
+</table>
+<h3>보안 서비스</h3>
+<table>
+<tr><td>DDoS</td><td class="a">Shield (Standard 무료 / Advanced 유료)</td></tr>
+<tr><td>SQL 인젝션, XSS, IP·국가 차단</td><td class="a">WAF</td></tr>
+<tr><td>이상 활동·위협 탐지 (경비원)</td><td class="a">GuardDuty</td></tr>
+<tr><td>EC2·컨테이너 취약점 점검</td><td class="a">Inspector</td></tr>
+<tr><td>S3 속 개인정보(PII)</td><td class="a">Macie</td></tr>
+<tr><td>사고 원인 조사</td><td class="a">Detective</td></tr>
+<tr class="w"><td>보안 결과 한곳에 모아 보기</td><td class="a">Security Hub</td></tr>
+<tr><td>암호화 키 관리 (기본)</td><td class="a">KMS</td></tr>
+<tr class="w"><td>전용·단일 테넌트 하드웨어 키</td><td class="a">CloudHSM</td></tr>
+<tr><td>DB 비밀번호 저장 + 자동 교체</td><td class="a">Secrets Manager</td></tr>
+<tr><td>SSL/TLS 인증서</td><td class="a">Certificate Manager (ACM)</td></tr>
+</table>
+<h3>감사 · 규정 준수</h3>
+<table>
+<tr><td>누가, 언제, 무엇을 (API 호출)</td><td class="a">CloudTrail</td></tr>
+<tr><td>CPU, 지표, 로그, 알람</td><td class="a">CloudWatch</td></tr>
+<tr class="w"><td>설정 변경 이력, 규칙 위반 리소스</td><td class="a">Config</td></tr>
+<tr><td>AWS의 SOC·ISO·PCI 보고서, 계약서</td><td class="a">Artifact</td></tr>
+</table>
+
+<h2>3. 기술과 서비스 (34%)</h2>
+<h3>컴퓨팅</h3>
+<table>
+<tr><td>가상 서버, OS부터 전부 내가</td><td class="a">EC2</td></tr>
+<tr><td>저렴한 월정액 서버, 간단한 블로그</td><td class="a">Lightsail</td></tr>
+<tr><td>컨테이너 오케스트레이션</td><td class="a">ECS</td></tr>
+<tr><td>쿠버네티스, 오픈소스</td><td class="a">EKS</td></tr>
+<tr><td>서버 관리 없이 컨테이너</td><td class="a">Fargate</td></tr>
+<tr><td>컨테이너 이미지 저장소</td><td class="a">ECR</td></tr>
+<tr><td>코드만 올리면 인프라 자동</td><td class="a">Elastic Beanstalk</td></tr>
+<tr><td>이벤트 때만, 서버리스, 최대 15분</td><td class="a">Lambda</td></tr>
+<tr><td>대량 배치 작업</td><td class="a">Batch</td></tr>
+<tr class="w"><td>인메모리 DB, SAP HANA</td><td class="a">메모리 최적화 인스턴스</td></tr>
+<tr><td>고성능 연산, 게임 서버</td><td class="a">컴퓨팅 최적화</td></tr>
+<tr><td>GPU, 머신러닝</td><td class="a">가속 컴퓨팅</td></tr>
+</table>
+<h3>스토리지</h3>
+<table>
+<tr><td>EC2 한 대에 붙는 디스크, 같은 AZ, 스냅샷</td><td class="a">EBS</td></tr>
+<tr><td>서버 내장 임시 디스크, 멈추면 사라짐</td><td class="a">인스턴스 스토어</td></tr>
+<tr><td>여러 Linux EC2 공유 파일</td><td class="a">EFS</td></tr>
+<tr class="w"><td>Windows 공유 파일 서버 (SMB)</td><td class="a">FSx for Windows</td></tr>
+<tr><td>HPC 고성능 파일</td><td class="a">FSx for Lustre</td></tr>
+<tr><td>객체, 정적 웹사이트, 11개의 9</td><td class="a">S3</td></tr>
+<tr><td>온프레미스 앱 그대로 + S3</td><td class="a">Storage Gateway</td></tr>
+<tr><td>여러 서비스 백업 중앙 관리</td><td class="a">AWS Backup</td></tr>
+</table>
+<h3>S3 스토리지 클래스</h3>
+<table>
+<tr><td>자주 접근</td><td class="a">Standard</td></tr>
+<tr><td>접근 패턴 모름, 자동 이동</td><td class="a">Intelligent-Tiering</td></tr>
+<tr><td>가끔 접근, 여러 AZ</td><td class="a">Standard-IA</td></tr>
+<tr><td>가끔 + 다시 만들 수 있음, AZ 하나</td><td class="a">One Zone-IA</td></tr>
+<tr><td>아카이브인데 ms로 꺼냄</td><td class="a">Glacier Instant Retrieval</td></tr>
+<tr><td>꺼내는 데 분~시간</td><td class="a">Glacier Flexible Retrieval</td></tr>
+<tr><td>가장 저렴, 7~10년 보관, 12시간</td><td class="a">Glacier Deep Archive</td></tr>
+<tr><td>90일 뒤 Glacier로 (날짜 기준)</td><td class="a">S3 수명 주기 정책</td></tr>
+</table>
+<h3>데이터베이스</h3>
+<table>
+<tr><td>관리형 관계형 (MySQL, Oracle, SQL Server)</td><td class="a">RDS</td></tr>
+<tr class="w"><td>MySQL·PostgreSQL 호환, 5배, 3 AZ</td><td class="a">Aurora</td></tr>
+<tr><td>서버리스 NoSQL 키-값, 한 자릿수 ms</td><td class="a">DynamoDB</td></tr>
+<tr><td>인메모리 캐시 (Redis), DB 부하 감소</td><td class="a">ElastiCache</td></tr>
+<tr><td>데이터 웨어하우스, 대용량 분석</td><td class="a">Redshift</td></tr>
+<tr><td>MongoDB 호환</td><td class="a">DocumentDB</td></tr>
+<tr class="w"><td>관계, 소셜, 추천, 사기 탐지</td><td class="a">Neptune</td></tr>
+<tr><td>AZ 장애 시 자동 전환</td><td class="a">RDS 다중 AZ</td></tr>
+<tr class="w"><td>읽기 성능 향상</td><td class="a">읽기 전용 복제본</td></tr>
+</table>
+<h3>VPC · 네트워크</h3>
+<table>
+<tr><td>격리된 내 네트워크</td><td class="a">VPC</td></tr>
+<tr><td>DB를 둘 곳</td><td class="a">프라이빗 서브넷</td></tr>
+<tr><td>VPC ↔ 인터넷 출입구</td><td class="a">인터넷 게이트웨이</td></tr>
+<tr><td>프라이빗이 밖으로 나가기만</td><td class="a">NAT 게이트웨이</td></tr>
+<tr class="w"><td>인스턴스 단위, 허용만, stateful</td><td class="a">보안 그룹</td></tr>
+<tr><td>서브넷 단위, IP 차단(거부), stateless</td><td class="a">네트워크 ACL</td></tr>
+<tr><td>DNS, 도메인 등록, 리전 간 장애 조치</td><td class="a">Route 53</td></tr>
+<tr><td>캐시, 정적 콘텐츠·동영상 전달</td><td class="a">CloudFront</td></tr>
+<tr><td>여러 AZ의 EC2에 분산</td><td class="a">ELB</td></tr>
+<tr><td>수요 따라 EC2 수 자동 조절</td><td class="a">EC2 Auto Scaling</td></tr>
+<tr><td>캐시 없음, UDP 게임, 고정 IP</td><td class="a">Global Accelerator</td></tr>
+<tr class="w"><td>회사 ↔ AWS 전용선, 일관된 대역폭</td><td class="a">Direct Connect</td></tr>
+<tr><td>회사 ↔ AWS 빠르게·저렴·암호화</td><td class="a">Site-to-Site VPN</td></tr>
+</table>
+<h3>관리 · 앱 연결</h3>
+<table>
+<tr><td>인프라를 코드로, 템플릿 (IaC)</td><td class="a">CloudFormation</td></tr>
+<tr><td>여러 서버 패치·명령 일괄</td><td class="a">Systems Manager</td></tr>
+<tr><td>AWS 쪽 장애가 내 리소스에 주는 영향</td><td class="a">Health Dashboard</td></tr>
+<tr><td>메시지 대기열, 꺼내 감, 앱 분리</td><td class="a">SQS (Queue)</td></tr>
+<tr><td>여러 구독자에게 푸시</td><td class="a">SNS (Notification)</td></tr>
+<tr><td>이벤트 → 동작, 스케줄</td><td class="a">EventBridge</td></tr>
+<tr><td>여러 단계 워크플로</td><td class="a">Step Functions</td></tr>
+<tr><td>CI/CD</td><td class="a">CodeCommit·Build·Deploy·Pipeline</td></tr>
+</table>
+<h3>분석 · AI/ML</h3>
+<table>
+<tr><td>S3 파일을 SQL로 바로</td><td class="a">Athena</td></tr>
+<tr><td>실시간 스트리밍 (클릭, IoT)</td><td class="a">Kinesis</td></tr>
+<tr><td>ETL, 데이터 카탈로그</td><td class="a">Glue</td></tr>
+<tr><td>BI 대시보드</td><td class="a">QuickSight</td></tr>
+<tr><td>Hadoop, Spark</td><td class="a">EMR</td></tr>
+<tr><td>ML 모델 직접 학습·배포</td><td class="a">SageMaker</td></tr>
+<tr><td>생성형 AI 기반 모델 API</td><td class="a">Bedrock</td></tr>
+<tr><td>업무용 생성형 AI 비서</td><td class="a">Amazon Q</td></tr>
+<tr><td>이미지·영상 인식</td><td class="a">Rekognition</td></tr>
+<tr><td>문서에서 글자·표 추출</td><td class="a">Textract</td></tr>
+<tr><td>텍스트 감정·의미</td><td class="a">Comprehend</td></tr>
+<tr><td>텍스트 → 음성 (앵무새)</td><td class="a">Polly</td></tr>
+<tr><td>음성 → 텍스트 (받아쓰기)</td><td class="a">Transcribe</td></tr>
+<tr><td>번역 / 챗봇</td><td class="a">Translate / Lex</td></tr>
+<tr><td>사내 문서 검색 / 추천</td><td class="a">Kendra / Personalize</td></tr>
+</table>
+
+<h2>4. 결제·요금·지원 (12%)</h2>
+<h3>요금 기본</h3>
+<ul>
+<li>과금 3요소: <b>컴퓨팅, 스토리지, 나가는(아웃바운드) 데이터 전송</b>. 들어오는 전송은 보통 무료.</li>
+<li>쓴 만큼(종량제), 약정하면 할인, 많이 쓰면 단가 하락(볼륨 할인).</li>
+</ul>
+<h3>EC2 구매 옵션</h3>
+<table>
+<tr><td>짧고 예측 불가, 약정 없음, 중단되면 안 됨</td><td class="a">온디맨드</td></tr>
+<tr><td>1년/3년 약정, 꾸준한 사용, 최대 72%</td><td class="a">예약 인스턴스(RI)</td></tr>
+<tr><td>시간당 금액 약정, 유형·리전 바꿔도 할인 (Lambda·Fargate 포함)</td><td class="a">Savings Plans</td></tr>
+<tr><td>중단돼도 됨, 배치·테스트, 최대 90%</td><td class="a">스팟 인스턴스</td></tr>
+<tr><td>소켓·코어 단위 기존 라이선스(BYOL), 물리 서버 전체</td><td class="a">전용 호스트</td></tr>
+<tr><td>다른 고객과 하드웨어 공유 안 함 (서버 단위 지정은 X)</td><td class="a">전용 인스턴스</td></tr>
+<tr><td>특정 AZ에 용량 확보, 약정 없음</td><td class="a">온디맨드 용량 예약</td></tr>
+</table>
+<h3>비용 도구 (언제 쓰나)</h3>
+<table>
+<tr><td><b>사용 전</b> 예상 비용 견적</td><td class="a">Pricing Calculator</td></tr>
+<tr><td>예산 설정, <b>초과 예상 시 알림</b></td><td class="a">AWS Budgets</td></tr>
+<tr><td><b>과거</b> 비용 그래프 분석 + 예측</td><td class="a">Cost Explorer</td></tr>
+<tr><td>가장 <b>상세한</b> 사용량 원본 데이터</td><td class="a">Cost and Usage Report (CUR)</td></tr>
+<tr><td>갑자기 튄 비용 자동 탐지</td><td class="a">Cost Anomaly Detection</td></tr>
+<tr><td>부서·프로젝트별 비용 나누기</td><td class="a">비용 할당 태그</td></tr>
+<tr><td>여러 계정 청구서 하나 + 볼륨 할인 공유</td><td class="a">Organizations 통합 결제</td></tr>
+<tr><td>인스턴스 크기 적정화 추천 (과대 프로비저닝)</td><td class="a">Compute Optimizer</td></tr>
+<tr><td>비용 절감 권장사항 체크</td><td class="a">Trusted Advisor</td></tr>
+<tr><td>12개월 무료 / 항상 무료 / 단기 체험</td><td class="a">AWS 프리 티어</td></tr>
+</table>
+<p class="note">외우기: Calculator = <b>앞으로</b>, Explorer = <b>지난</b> 것, Budgets = <b>알림</b>.</p>
+<h3>지원 플랜 (시험에 나오는 기존 5단계)</h3>
+<table>
+<tr><th>플랜</th><th>핵심</th></tr>
+<tr><td><b>Basic</b> (무료)</td><td>문서·re:Post·계정/결제 문의만, Trusted Advisor 핵심 점검만, 기술 지원 케이스 없음</td></tr>
+<tr><td><b>Developer</b></td><td>업무 시간 <b>이메일</b>, 일반 안내 24시간 / 시스템 손상 12시간</td></tr>
+<tr><td><b>Business</b></td><td><b>24시간 전화·채팅·이메일</b>, Trusted Advisor <b>전체</b> 점검, <b>프로덕션 다운 1시간</b></td></tr>
+<tr><td><b>Enterprise On-Ramp</b></td><td>TAM <b>풀(pool)</b>, Concierge, 비즈니스 크리티컬 다운 <b>30분</b></td></tr>
+<tr><td><b>Enterprise</b></td><td><b>전담 TAM</b>, Concierge, 비즈니스 크리티컬 다운 <b>15분</b></td></tr>
+</table>
+<table>
+<tr><td>프로덕션 운영 + 가장 저렴하게 24시간 전화</td><td class="a">Business</td></tr>
+<tr><td>Trusted Advisor 전체 점검이 필요한 최저 플랜</td><td class="a">Business</td></tr>
+<tr><td>전담(지정) TAM</td><td class="a">Enterprise</td></tr>
+<tr><td>15분 응답</td><td class="a">Enterprise</td></tr>
+<tr><td>30분 응답, TAM 풀</td><td class="a">Enterprise On-Ramp</td></tr>
+<tr><td>결제·청구 전문 팀 (Concierge)</td><td class="a">Enterprise (On-Ramp 포함)</td></tr>
+<tr><td>계정·결제 문의는 모든 플랜</td><td class="a">Basic도 가능</td></tr>
+</table>
+<p class="note">참고: AWS가 2025년 12월에 플랜을 개편해 Developer·Business·Enterprise On-Ramp를 2027-01-01에 종료하고 Business Support+ / Enterprise / Unified Operations로 바꾸는 중이에요. 시험 문제는 위 기존 5단계 기준으로 나올 가능성이 높으니, 보기에 새 이름이 나오면 "Business Support+ = Business 자리, Enterprise = 15분·전담 TAM"으로 대응하세요.</p>
+<h3>도움받는 곳</h3>
+<table>
+<tr><td>타사 소프트웨어 구매·배포</td><td class="a">AWS Marketplace</td></tr>
+<tr><td>AWS 파트너 회사 (컨설팅·SW)</td><td class="a">AWS Partner Network (APN)</td></tr>
+<tr><td>AWS 직원 전문가 팀 투입</td><td class="a">AWS Professional Services</td></tr>
+<tr><td>커뮤니티 Q&amp;A</td><td class="a">AWS re:Post</td></tr>
+<tr><td>자주 묻는 질문 문서</td><td class="a">AWS Knowledge Center</td></tr>
+<tr><td>AWS 쪽 장애·점검 알림</td><td class="a">AWS Health Dashboard</td></tr>
+<tr><td>AWS 리소스 남용·스팸·공격 신고</td><td class="a">AWS Trust &amp; Safety 팀</td></tr>
+<tr><td>교육·자격증</td><td class="a">AWS Training / Skill Builder</td></tr>
+</table>
+
+<h2>숫자 모음</h2>
+<table>
+<tr><td>Lambda 최대 실행</td><td class="a">15분</td></tr>
+<tr><td>S3 내구성</td><td class="a">11개의 9</td></tr>
+<tr><td>Aurora</td><td class="a">5배, 6복사본 / 3 AZ</td></tr>
+<tr><td>Intelligent-Tiering 이동</td><td class="a">30일 미접근</td></tr>
+<tr><td>Deep Archive 복원</td><td class="a">12시간 안팎</td></tr>
+<tr><td>RI·Savings Plans / 스팟 할인</td><td class="a">최대 72% / 90%</td></tr>
+<tr><td>약정 기간</td><td class="a">1년 또는 3년</td></tr>
+<tr><td>원칙 / CAF 관점 / 이점 / 7R</td><td class="a">6 / 6 / 6 / 7</td></tr>
+<tr><td>지원 응답 Business / On-Ramp / Enterprise</td><td class="a">1시간 / 30분 / 15분</td></tr>
+</table>
+
+<h2>시험장에서</h2>
+<ul>
+<li>보기 읽기 전에 <b>"(2개 선택)"</b> 확인. 개수 틀리면 0점.</li>
+<li>문제의 <b>목적 단어</b> 찾기: 비용 / 장애 / 지연 / 규정 / 누가 / 탄소.</li>
+<li>모르면 <b>관리형·서버리스·자동</b> 쪽 보기가 정답일 확률이 높음.</li>
+<li>오답 감점 없음. <b>빈칸 없이 다 찍기</b>. 헷갈리면 표시하고 넘어갔다 마지막에.</li>
+<li>65문항 중 15개는 채점 안 되는 문제. 어려운 문제에 흔들리지 않기.</li>
+</ul>
+<p class="sub" style="margin-top:3mm">잘 다녀와요. 운보안 성비지! ✈</p>
+</body></html>
