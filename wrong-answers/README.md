@@ -41,9 +41,18 @@
 | 2026-12-06 | 3 | 이벤트 + 실행 시간 과금 = Lambda (Beanstalk 아님) | [2026-12-06-d3-lambda-vs-beanstalk.md](2026-12-06-d3-lambda-vs-beanstalk.md) | [컴퓨팅](../notes/domain3-technology-services.md#compute) | ☐ |
 | 2026-12-06 | 3 | EC2 개수 늘리고 줄이기 = Auto Scaling (ELB는 나누기) | [2026-12-06-d3-auto-scaling-vs-elb.md](2026-12-06-d3-auto-scaling-vs-elb.md) | [트래픽 전달과 연결](../notes/domain3-technology-services.md#delivery) | ☐ |
 | 2026-12-06 | 4 | 갑자기 튄 비용 ML 감지 = Cost Anomaly Detection | [2026-12-06-d4-cost-anomaly-detection.md](2026-12-06-d4-cost-anomaly-detection.md) | [비용 관리 도구](../notes/domain4-billing-support.md#cost-tools) | ☐ |
+| 2026-12-06 | 2 | 사고 원인 조사·연관 관계 = Detective (GuardDuty는 탐지) | [2026-12-06-d2-detective-vs-guardduty.md](2026-12-06-d2-detective-vs-guardduty.md) | [보안 서비스 구분](../notes/domain2-security-compliance.md#security-services) | ☐ |
+| 2026-12-06 | 2 | 우리 회사 감사 증거 수집 = Audit Manager (Artifact는 AWS 보고서) | [2026-12-06-d2-audit-manager-vs-artifact.md](2026-12-06-d2-audit-manager-vs-artifact.md) | [감사와 규정 준수](../notes/domain2-security-compliance.md#audit) | ☐ |
+| 2026-12-06 | 3 | 프라이빗 서브넷이 나가기만 = NAT 게이트웨이 | [2026-12-06-d3-nat-vs-igw.md](2026-12-06-d3-nat-vs-igw.md) | [VPC와 네트워크 보안](../notes/domain3-technology-services.md#network) | ☐ |
+| 2026-12-06 | 3 | 텍스트→음성 = Polly, 음성→텍스트 = Transcribe | [2026-12-06-d3-polly-vs-transcribe.md](2026-12-06-d3-polly-vs-transcribe.md) | [분석·AI/ML](../notes/domain3-technology-services.md#analytics-ai) | ☐ |
+| 2026-12-06 | 3 | 여러 구독자에게 알림 푸시 = SNS | [2026-12-06-d3-sns-vs-eventbridge.md](2026-12-06-d3-sns-vs-eventbridge.md) | [모니터링·관리](../notes/domain3-technology-services.md#management) | ☐ |
+| 2026-12-06 | 3 | 서버리스 = Lambda·DynamoDB (EMR은 서버 클러스터) | [2026-12-06-d3-serverless-emr.md](2026-12-06-d3-serverless-emr.md) | [컴퓨팅](../notes/domain3-technology-services.md#compute) | ☐ |
+| 2026-12-06 | 4 | 가장 상세한 시간 단위 비용 원본 = Cost and Usage Report | [2026-12-06-d4-cur-vs-pricing-calculator.md](2026-12-06-d4-cur-vs-pricing-calculator.md) | [비용 관리 도구](../notes/domain4-billing-support.md#cost-tools) | ☐ |
+| 2026-12-06 | 4 | TAM 풀 + 30분 = Enterprise On-Ramp | [2026-12-06-d4-on-ramp-vs-enterprise.md](2026-12-06-d4-on-ramp-vs-enterprise.md) | [지원 플랜](../notes/domain4-billing-support.md#support) | ☐ |
+| 2026-12-06 | 4 | 공유만 안 하면 됨 + 라이선스 없음 = 전용 인스턴스 (3번 틀림) | [2026-12-06-d4-dedicated-instance.md](2026-12-06-d4-dedicated-instance.md) | [EC2 요금 모델](../notes/domain4-billing-support.md#pricing) | ☐ |
 
 ## 도메인별 오답 수
 
 | 도메인 1 | 도메인 2 | 도메인 3 | 도메인 4 |
 |---|---|---|---|
-| 12 | 5 | 9 | 4 |
+| 12 | 7 | 13 | 7 |

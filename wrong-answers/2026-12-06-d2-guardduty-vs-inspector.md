@@ -3,7 +3,7 @@
 - 날짜: 2026-12-06
 - 출처: [5·6일차 모의고사](../questions/day5-6-extra.md#mock) M15
 - 도메인: 2
-- 다시 맞혔나: ☐ 1회 ☐ 2회 · X6(Inspector)은 맞혔지만 X7에서 또 Inspector
+- 다시 맞혔나: ☑ 1회 (Y4, Y5) ☐ 2회 · X6(Inspector)은 맞혔지만 X7에서 또 Inspector
 
 ## 문제
 **M15.** VPC Flow Logs·CloudTrail·DNS 로그를 분석해 위협을 탐지하는 서비스는? A. Inspector / B. GuardDuty / C. Macie / D. Config
