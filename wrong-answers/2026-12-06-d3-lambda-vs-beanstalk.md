@@ -3,7 +3,7 @@
 - 날짜: 2026-12-06
 - 출처: [5·6일차 모의고사](../questions/day5-6-extra.md#mock) M17
 - 도메인: 3
-- 다시 맞혔나: ☐ 1회 ☐ 2회
+- 다시 맞혔나: ☐ 1회 ☐ 2회 · 12/06 X8·X9에서 둘을 서로 바꿔 고름 ("때마다" = Lambda, "알아서 구성 + 웹앱" = Beanstalk)
 
 ## 문제
 **M17.** 서버 관리 없이 이벤트가 오면 코드만 실행, 실행 시간만큼 과금. A. EC2 / B. Lambda / C. Elastic Beanstalk / D. Lightsail

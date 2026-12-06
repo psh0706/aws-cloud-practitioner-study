@@ -12,7 +12,8 @@
 | 가이드 Q14~Q15 | [practice-01-15](practice-01-15.md) | 1 / 2 |
 | **소계 (모의고사 제외)** | | **26 / 33 (79%)** |
 | 실전 모의고사 | [M1 ~ M30](#mock) | 22 / 30 (73%) |
-| **전체** | | **48 / 63 (76%)** |
+| 추가 문제 (오늘 오답 말 바꿔 재출제) | [X1 ~ X16](#extra) | 10 / 16 |
+| **전체** | | **58 / 79 (73%)** |
 
 ---
 
@@ -223,3 +224,27 @@
 **M30.** AWS 전문가가 아닌 외부 컨설팅 회사의 도움을 받아 이전하려면? A. AWS Professional Services / B. APN 파트너 / C. AWS re:Post / D. TAM
 <details><summary>정답</summary>B</details>
 
+
+---
+
+<a id="extra"></a>
+## 추가 문제 X1 ~ X16 (모의고사 직후, 오답을 말만 바꿔 재출제) — 10 / 16
+
+| 문항 | 정답 | 내 답 | 메모 |
+|---|---|---|---|
+| X1 (2개) 고가용성 방법 | A, C (여러 AZ, ELB) | A, C ✔ | |
+| X2 계절 수요 변동, 규모 미리 정하기 어려움 | B 용량 추측 불필요 | B ✔ | M1 고쳐짐 |
+| X3 고객 많아 가격 인하 | A 규모의 경제 | A ✔ | |
+| X4 (2개) 엣지 로케이션 쓰는 서비스 | A, C (CloudFront, Route 53) | A, C ✔ | |
+| X5 CAF 직원 교육·조직 변화 | B 인력 | B ✔ | |
+| X6 EC2 OS 패키지 CVE 스캔 | B Inspector | B ✔ | |
+| X7 ❌ 비정상 API·채굴 의심 탐지 | A GuardDuty | B | [GuardDuty vs Inspector](../wrong-answers/2026-12-06-d2-guardduty-vs-inspector.md) |
+| X8 ❌ S3 업로드 때마다 썸네일, 쓴 만큼 | B Lambda | C | [Lambda vs Beanstalk](../wrong-answers/2026-12-06-d3-lambda-vs-beanstalk.md) |
+| X9 ❌ 코드만 올리면 EC2·ELB·Auto Scaling 자동 구성 | B Beanstalk | A | [Lambda vs Beanstalk](../wrong-answers/2026-12-06-d3-lambda-vs-beanstalk.md) |
+| X10 여러 AZ EC2에 요청 분산 | A ELB | A ✔ | M22 고쳐짐 |
+| X11 지난달 비용 3배, 원인 분석 | B Cost Explorer | B ✔ | |
+| X12 ❌ 끊겨도 체크포인트부터 재시작 ML 학습 | B 스팟 | A | [온디맨드 vs 스팟](../wrong-answers/2026-12-05-d4-on-demand-vs-spot.md) |
+| X13 ❌ (2개) 공동 책임 AWS 몫 | A, C (물리 보안, 하이퍼바이저) | A만 | [2개 선택 개수](../wrong-answers/2026-11-29-d1-multi-select-sustainability.md) |
+| X14 공장 안 AWS 랙 | B Outposts | B ✔ | |
+| X15 ❌ 알맞은 유형·크기, 서버리스 | B 성능 효율성 | B → D로 바꿈 | 첫 답 유지! |
+| X16 RI 최대 할인 결제 | C 전체 선결제 | C ✔ | |

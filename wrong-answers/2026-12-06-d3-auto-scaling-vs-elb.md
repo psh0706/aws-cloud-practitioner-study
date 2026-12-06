@@ -3,7 +3,7 @@
 - 날짜: 2026-12-06
 - 출처: [5·6일차 모의고사](../questions/day5-6-extra.md#mock) M22
 - 도메인: 3
-- 다시 맞혔나: ☐ 1회 ☐ 2회
+- 다시 맞혔나: ☑ 1회 (X10) ☐ 2회
 
 ## 문제
 **M22.** 트래픽에 따라 EC2 개수를 자동으로 늘리고 줄이는 것은? A. ELB / B. EC2 Auto Scaling / C. CloudFront / D. Route 53
