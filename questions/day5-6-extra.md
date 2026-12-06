@@ -11,7 +11,8 @@
 | 조각 3 지원 플랜·도움 받는 곳 | 3-1 ~ 3-7 | 6 / 7 |
 | 가이드 Q14~Q15 | [practice-01-15](practice-01-15.md) | 1 / 2 |
 | **소계 (모의고사 제외)** | | **26 / 33 (79%)** |
-| 실전 모의고사 | M1 ~ M30 | (진행 중) |
+| 실전 모의고사 | [M1 ~ M30](#mock) | 22 / 30 (73%) |
+| **전체** | | **48 / 63 (76%)** |
 
 ---
 
@@ -124,3 +125,101 @@
 
 **가이드 Q14** ❌ (중단돼도 다시 시작 가능한 배치를 가장 저렴하게) → 정답 C. 스팟, 내 답 A. 오답노트: [온디맨드 vs 스팟](../wrong-answers/2026-12-05-d4-on-demand-vs-spot.md)
 **가이드 Q15** (전담 TAM) → D. Enterprise ✔
+
+---
+
+<a id="mock"></a>
+## 실전 모의고사 M1 ~ M30 (12/06 오전, 시험 당일)
+
+도메인 비율 1:2:3:4 = 7:9:10:4. 결과 **22 / 30 (73%)** — 도메인 1: 4/7 · 도메인 2: 8/9 · 도메인 3: 8/10 · 도메인 4: 2/4
+
+**M1.** ❌ 클라우드로 옮기면 서버를 미리 넉넉히 사두지 않고 필요할 때 늘리고 줄일 수 있어요. 이 이점은? A. 고정비를 가변비로 / B. 용량 추측 불필요 / C. 규모의 경제 / D. 몇 분 만에 전 세계 배포
+<details><summary>정답</summary>B. 내 답 A. 오답노트: <a href="../wrong-answers/2026-12-06-d1-capacity-vs-variable-cost.md">2026-12-06-d1-capacity-vs-variable-cost</a></details>
+
+**M2.** 기존 온프레미스 앱을 코드 변경 없이 EC2로 그대로 옮기는 전략은? A. Replatform / B. Refactor / C. Rehost / D. Repurchase
+<details><summary>정답</summary>C</details>
+
+**M3.** 장애가 나도 자동 복구되도록 설계하고, 변경 사항을 테스트하는 것은 어느 원칙? A. 운영 우수성 / B. 안정성 / C. 성능 효율성 / D. 보안
+<details><summary>정답</summary>B</details>
+
+**M4.** (2개 선택) 클라우드의 6가지 이점에 해당하는 것은? A. 속도와 민첩성 향상 / B. 데이터센터 운영 비용 증가 / C. 고정 비용 대신 가변 비용 / D. 하드웨어 직접 관리 / E. 라이선스 비용 0
+<details><summary>정답</summary>A, C</details>
+
+**M5.** ❌ 한 리전 안에서 서로 물리적으로 떨어진 하나 이상의 데이터센터 묶음은? A. 리전 / B. 가용 영역 / C. 엣지 로케이션 / D. Local Zone
+<details><summary>정답</summary>B. 내 답 C. 오답노트: <a href="../wrong-answers/2026-12-06-d1-az-definition.md">2026-12-06-d1-az-definition</a></details>
+
+**M6.** 사내 Exchange 메일 서버를 버리고 SaaS 메일 서비스를 구독하기로 했어요. 7R 중? A. Retire / B. Repurchase / C. Rehost / D. Retain
+<details><summary>정답</summary>B</details>
+
+**M7.** ❌ 클라우드 채택 프레임워크(CAF) 6가지 관점 중 **기술 역량** 쪽(플랫폼·보안·운영)에 속하는 것은? A. 비즈니스 / B. 인력 / C. 거버넌스 / D. 운영
+<details><summary>정답</summary>D. 내 답 C. 오답노트: <a href="../wrong-answers/2026-12-06-d1-caf-perspectives.md">2026-12-06-d1-caf-perspectives</a></details>
+
+**M8.** 공동 책임 모델에서 고객 책임은? A. 데이터센터 물리 보안 / B. EC2 게스트 OS 패치 / C. 하이퍼바이저 관리 / D. 네트워크 케이블
+<details><summary>정답</summary>B</details>
+
+**M9.** 루트 사용자 보호를 위해 가장 먼저 할 일은? A. 루트로 매일 작업 / B. MFA 활성화 / C. 액세스 키 생성 / D. 비밀번호 공유
+<details><summary>정답</summary>B</details>
+
+**M10.** EC2 애플리케이션이 S3에 접근해야 해요. 액세스 키를 코드에 넣지 않는 방법은? A. IAM 사용자 / B. IAM 역할 / C. IAM 그룹 / D. 루트 키
+<details><summary>정답</summary>B</details>
+
+**M11.** S3에 저장된 개인정보(PII)를 자동으로 찾아주는 서비스는? A. GuardDuty / B. Macie / C. Inspector / D. Detective
+<details><summary>정답</summary>B</details>
+
+**M12.** SOC 보고서, ISO 인증서 같은 AWS 규정 준수 문서를 내려받는 곳은? A. AWS Artifact / B. Config / C. Audit Manager / D. Trusted Advisor
+<details><summary>정답</summary>A</details>
+
+**M13.** SQL 인젝션·XSS 같은 웹 공격을 막으려면? A. Shield Standard / B. WAF / C. 보안 그룹 / D. NACL
+<details><summary>정답</summary>B</details>
+
+**M14.** 대규모 DDoS 대응팀(SRT) 지원과 비용 보호까지 받으려면? A. Shield Standard / B. Shield Advanced / C. WAF / D. GuardDuty
+<details><summary>정답</summary>B</details>
+
+**M15.** ❌ 계정의 VPC Flow Logs·CloudTrail·DNS 로그를 분석해 위협을 탐지하는 서비스는? A. Inspector / B. GuardDuty / C. Macie / D. Config
+<details><summary>정답</summary>B. 내 답 A. 오답노트: <a href="../wrong-answers/2026-12-06-d2-guardduty-vs-inspector.md">2026-12-06-d2-guardduty-vs-inspector</a></details>
+
+**M16.** DB 비밀번호를 저장하고 자동으로 교체(rotation)하려면? A. KMS / B. Secrets Manager / C. CloudHSM / D. IAM
+<details><summary>정답</summary>B</details>
+
+**M17.** ❌ 서버 관리 없이 이벤트가 오면 코드만 실행, 실행 시간만큼 과금. A. EC2 / B. Lambda / C. Elastic Beanstalk / D. Lightsail
+<details><summary>정답</summary>B. 내 답 C. 오답노트: <a href="../wrong-answers/2026-12-06-d3-lambda-vs-beanstalk.md">2026-12-06-d3-lambda-vs-beanstalk</a></details>
+
+**M18.** 거의 접근하지 않는 규정 보관 데이터를 가장 싸게, 복구는 12시간 걸려도 OK. A. S3 Standard-IA / B. S3 Glacier Deep Archive / C. S3 One Zone-IA / D. EBS
+<details><summary>정답</summary>B</details>
+
+**M19.** 접근 패턴을 모르는 데이터를 자동으로 싼 계층으로 옮겨주는 S3 클래스는? A. Intelligent-Tiering / B. Standard / C. Glacier Instant / D. One Zone-IA
+<details><summary>정답</summary>A</details>
+
+**M20.** 밀리초 지연, 서버리스 키-값 NoSQL DB는? A. RDS / B. Aurora / C. DynamoDB / D. Redshift
+<details><summary>정답</summary>C</details>
+
+**M21.** 데이터 웨어하우스로 페타바이트 규모 분석 쿼리를 하려면? A. Redshift / B. DynamoDB / C. Neptune / D. ElastiCache
+<details><summary>정답</summary>A</details>
+
+**M22.** ❌ 트래픽에 따라 EC2 개수를 자동으로 늘리고 줄이는 것은? A. ELB / B. EC2 Auto Scaling / C. CloudFront / D. Route 53
+<details><summary>정답</summary>B. 내 답 A. 오답노트: <a href="../wrong-answers/2026-12-06-d3-auto-scaling-vs-elb.md">2026-12-06-d3-auto-scaling-vs-elb</a></details>
+
+**M23.** 도메인 이름을 등록하고 DNS 라우팅을 하는 서비스는? A. Route 53 / B. CloudFront / C. API Gateway / D. Direct Connect
+<details><summary>정답</summary>A</details>
+
+**M24.** 마이크로서비스 간 메시지를 큐에 쌓아 느슨하게 연결하려면? A. SNS / B. SQS / C. EventBridge / D. Kinesis
+<details><summary>정답</summary>B</details>
+
+**M25.** CPU 사용률이 80%를 넘으면 알람을 보내려면? A. CloudTrail / B. CloudWatch / C. Config / D. X-Ray
+<details><summary>정답</summary>B</details>
+
+**M26.** 이미지 속 얼굴·객체를 인식하는 AI 서비스는? A. Comprehend / B. Rekognition / C. Polly / D. Textract
+<details><summary>정답</summary>B</details>
+
+**M27.** ❌ (2개 선택) Savings Plans에 대한 설명으로 맞는 것은? A. 1년 또는 3년 약정 / B. 언제든 중단될 수 있음 / C. 시간당 사용 금액을 약정 / D. 약정 없이 할인 / E. 물리 서버 전체를 받음
+<details><summary>정답</summary>A, C. 내 답 A. 오답노트: <a href="../wrong-answers/2026-11-29-d1-multi-select-sustainability.md">2026-11-29-d1-multi-select-sustainability</a></details>
+
+**M28.** ❌ 계정별 비용이 평소보다 갑자기 튀면 ML로 감지해 알려주는 것은? A. Budgets / B. Cost Anomaly Detection / C. Cost Explorer / D. Pricing Calculator
+<details><summary>정답</summary>B. 내 답 A. 오답노트: <a href="../wrong-answers/2026-12-06-d4-cost-anomaly-detection.md">2026-12-06-d4-cost-anomaly-detection</a></details>
+
+**M29.** 프로덕션 시스템 다운 시 1시간 이내 응답을 받는 가장 저렴한 플랜은? A. Developer / B. Business / C. Enterprise On-Ramp / D. Enterprise
+<details><summary>정답</summary>B</details>
+
+**M30.** AWS 전문가가 아닌 외부 컨설팅 회사의 도움을 받아 이전하려면? A. AWS Professional Services / B. APN 파트너 / C. AWS re:Post / D. TAM
+<details><summary>정답</summary>B</details>
+

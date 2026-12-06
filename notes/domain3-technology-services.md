@@ -27,6 +27,7 @@
 
 관련 오답:
 - [인메모리 DB는 메모리 최적화 인스턴스](../wrong-answers/2026-12-02-d3-memory-optimized.md)
+- [이벤트 + 실행 시간 과금 = Lambda (Beanstalk 아님)](../wrong-answers/2026-12-06-d3-lambda-vs-beanstalk.md)
 
 ---
 
@@ -149,6 +150,7 @@
 
 관련 오답:
 - [회사 ↔ AWS 전용선은 Direct Connect](../wrong-answers/2026-12-03-d3-direct-connect-vs-global-accelerator.md)
+- [EC2 개수 늘리고 줄이기 = Auto Scaling (ELB는 나누기)](../wrong-answers/2026-12-06-d3-auto-scaling-vs-elb.md)
 
 ---
 

@@ -33,7 +33,8 @@
 **헷갈리는 짝**
 - 규모의 경제(2) vs 변동 비용(1): "**AWS 쪽이 커서** 싸다" → 2, "**내가 미리 안 사도** 된다" → 1
 
-관련 오답: 없음 (확인 문제 전부 정답)
+관련 오답:
+- [늘리고 줄이기 = 용량 추측 불필요 (고정비→가변비 아님)](../wrong-answers/2026-12-06-d1-capacity-vs-variable-cost.md)
 
 ---
 
@@ -102,6 +103,7 @@
 - [고가용성은 엣지가 아니라 여러 AZ](../wrong-answers/2026-11-29-d1-edge-vs-az-ha.md)
 - [CDN이라고 쓰지 말고 CloudFront](../wrong-answers/2026-11-29-d1-cdn-cloudfront.md)
 - [회사 건물 안 AWS는 Outposts](../wrong-answers/2026-11-29-d1-outposts-vs-local-zones.md)
+- [리전 안 분리된 데이터센터 묶음 = 가용 영역(AZ)](../wrong-answers/2026-12-06-d1-az-definition.md)
 
 ---
 
@@ -166,6 +168,7 @@
 - [MySQL → RDS는 Replatform](../wrong-answers/2026-11-29-d1-rehost-vs-replatform.md)
 - [운영 중인 DB 이전은 DMS](../wrong-answers/2026-11-29-d1-dms-vs-snowball.md)
 - [대용량 + 느린 인터넷은 Snowball (Direct Connect 아님)](../wrong-answers/2026-12-05-d1-snowball-vs-direct-connect.md)
+- [CAF 기술 쪽 관점 = 플랫폼·보안·운영](../wrong-answers/2026-12-06-d1-caf-perspectives.md)
 
 ---
 

@@ -50,7 +50,8 @@
 - **SCP(서비스 제어 정책)**: OU·계정이 쓸 수 있는 **최대 권한 한도**. IAM 관리자도 SCP를 넘을 수 없음 (예: 특정 리전 밖 사용 금지).
 - **Control Tower**: 모범 사례대로 **멀티 계정 환경(랜딩 존) 자동 세팅** + 가드레일.
 
-관련 오답: 없음 (조각 2 확인 문제 7/7)
+관련 오답:
+- [갑자기 튄 비용 ML 감지 = Cost Anomaly Detection](../wrong-answers/2026-12-06-d4-cost-anomaly-detection.md)
 
 ---
 

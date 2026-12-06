@@ -15,7 +15,7 @@
 | 2026-11-29 | 1 | "CDN"이 아니라 서비스 이름 CloudFront로 답하기 | [2026-11-29-d1-cdn-cloudfront.md](2026-11-29-d1-cdn-cloudfront.md) | [글로벌 인프라](../notes/domain1-cloud-concepts.md#global-infra) | ☑ |
 | 2026-11-29 | 1 | 회사 데이터 센터 안의 AWS는 Outposts | [2026-11-29-d1-outposts-vs-local-zones.md](2026-11-29-d1-outposts-vs-local-zones.md) | [글로벌 인프라](../notes/domain1-cloud-concepts.md#global-infra) | ⚠️ (12/05 Local Zones 문제 또 틀림) |
 | 2026-11-29 | 1 | 안 쓰는 리소스 끄기는 비용 최적화 | [2026-11-29-d1-cost-vs-sustainability.md](2026-11-29-d1-cost-vs-sustainability.md) | [Well-Architected 6원칙](../notes/domain1-cloud-concepts.md#well-architected) | ☑ |
-| 2026-11-29 | 1 | 2개 선택 문제에 1개만 고름 (지속 가능성 실천) | [2026-11-29-d1-multi-select-sustainability.md](2026-11-29-d1-multi-select-sustainability.md) | [Well-Architected 6원칙](../notes/domain1-cloud-concepts.md#well-architected) | ☑ |
+| 2026-11-29 | 1 | 2개 선택 문제에 1개만 고름 (지속 가능성 실천) | [2026-11-29-d1-multi-select-sustainability.md](2026-11-29-d1-multi-select-sustainability.md) | [Well-Architected 6원칙](../notes/domain1-cloud-concepts.md#well-architected) | ⚠️ (12/06 M27 또 1개만) |
 | 2026-11-29 | 1 | 고가용성·확장성·탄력성은 Well-Architected 원칙 이름이 아님 | [2026-11-29-d1-pillar-names.md](2026-11-29-d1-pillar-names.md) | [Well-Architected 6원칙](../notes/domain1-cloud-concepts.md#well-architected) | ☑ (12/05 W1, 6개 모두) |
 | 2026-11-29 | 1 | 관리형 서비스(RDS)로 옮기면 Replatform | [2026-11-29-d1-rehost-vs-replatform.md](2026-11-29-d1-rehost-vs-replatform.md) | [마이그레이션 7R](../notes/domain1-cloud-concepts.md#migration) | ☑ |
 | 2026-11-29 | 1 | 운영 중인 DB를 다운타임 없이 옮기면 DMS | [2026-11-29-d1-dms-vs-snowball.md](2026-11-29-d1-dms-vs-snowball.md) | [데이터 이전](../notes/domain1-cloud-concepts.md#migration) | ☑ (12/02) |
@@ -34,9 +34,16 @@
 | 2026-12-05 | 4 | 짧고 중단 불가 = 온디맨드, 중단 OK + 최저가 = 스팟 (2번) | [2026-12-05-d4-on-demand-vs-spot.md](2026-12-05-d4-on-demand-vs-spot.md) | [EC2 요금 모델](../notes/domain4-billing-support.md#pricing) | ☐ |
 | 2026-12-05 | 4 | 소켓·코어 단위 기존 라이선스는 전용 호스트 | [2026-12-05-d4-dedicated-host.md](2026-12-05-d4-dedicated-host.md) | [EC2 요금 모델](../notes/domain4-billing-support.md#pricing) | ☐ |
 | 2026-12-06 | 4 | AWS 리소스 악용 신고는 Trust & Safety | [2026-12-06-d4-trust-and-safety.md](2026-12-06-d4-trust-and-safety.md) | [도움 받는 곳](../notes/domain4-billing-support.md#help) | ☐ |
+| 2026-12-06 | 1 | 늘리고 줄이기 = 용량 추측 불필요 (고정비→가변비 아님) | [2026-12-06-d1-capacity-vs-variable-cost.md](2026-12-06-d1-capacity-vs-variable-cost.md) | [6가지 이점](../notes/domain1-cloud-concepts.md#benefits) | ☐ |
+| 2026-12-06 | 1 | 리전 안 분리된 데이터센터 묶음 = 가용 영역(AZ) | [2026-12-06-d1-az-definition.md](2026-12-06-d1-az-definition.md) | [글로벌 인프라](../notes/domain1-cloud-concepts.md#global-infra) | ☐ |
+| 2026-12-06 | 1 | CAF 기술 쪽 관점 = 플랫폼·보안·운영 | [2026-12-06-d1-caf-perspectives.md](2026-12-06-d1-caf-perspectives.md) | [마이그레이션 7R, CAF](../notes/domain1-cloud-concepts.md#migration) | ☐ |
+| 2026-12-06 | 2 | 로그 분석 위협 탐지 = GuardDuty (Inspector 아님) | [2026-12-06-d2-guardduty-vs-inspector.md](2026-12-06-d2-guardduty-vs-inspector.md) | [보안 서비스 구분](../notes/domain2-security-compliance.md#security-services) | ☐ |
+| 2026-12-06 | 3 | 이벤트 + 실행 시간 과금 = Lambda (Beanstalk 아님) | [2026-12-06-d3-lambda-vs-beanstalk.md](2026-12-06-d3-lambda-vs-beanstalk.md) | [컴퓨팅](../notes/domain3-technology-services.md#compute) | ☐ |
+| 2026-12-06 | 3 | EC2 개수 늘리고 줄이기 = Auto Scaling (ELB는 나누기) | [2026-12-06-d3-auto-scaling-vs-elb.md](2026-12-06-d3-auto-scaling-vs-elb.md) | [트래픽 전달과 연결](../notes/domain3-technology-services.md#delivery) | ☐ |
+| 2026-12-06 | 4 | 갑자기 튄 비용 ML 감지 = Cost Anomaly Detection | [2026-12-06-d4-cost-anomaly-detection.md](2026-12-06-d4-cost-anomaly-detection.md) | [비용 관리 도구](../notes/domain4-billing-support.md#cost-tools) | ☐ |
 
 ## 도메인별 오답 수
 
 | 도메인 1 | 도메인 2 | 도메인 3 | 도메인 4 |
 |---|---|---|---|
-| 9 | 4 | 7 | 3 |
+| 12 | 5 | 9 | 4 |

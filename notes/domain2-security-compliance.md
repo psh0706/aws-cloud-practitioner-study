@@ -68,6 +68,7 @@
 - [전용 하드웨어 키 관리는 CloudHSM](../wrong-answers/2026-12-02-d2-cloudhsm-vs-kms.md)
 - [보안 결과 모아 보기는 Security Hub](../wrong-answers/2026-12-02-d2-security-hub-vs-trusted-advisor.md)
 - [비용·한도·보안 추천은 Trusted Advisor, Inspector는 취약점 스캔](../wrong-answers/2026-12-05-d2-trusted-advisor-vs-inspector.md)
+- [로그 분석 위협 탐지 = GuardDuty (Inspector 아님)](../wrong-answers/2026-12-06-d2-guardduty-vs-inspector.md)
 
 ---
 
