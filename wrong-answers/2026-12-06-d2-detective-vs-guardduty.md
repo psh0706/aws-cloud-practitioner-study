@@ -3,7 +3,7 @@
 - 날짜: 2026-12-06
 - 출처: [5·6일차 추가 세트](../questions/day5-6-extra.md#more) Z9
 - 도메인: 2
-- 다시 맞혔나: ☐ 1회 ☐ 2회
+- 다시 맞혔나: ☑ 1회 (라운드 1) ☐ 2회
 
 ## 문제
 **Z9.** 보안 사고 원인을 조사하고 리소스 연관 관계를 시각화하려면? A. GuardDuty / B. Detective / C. Inspector / D. Macie

@@ -3,7 +3,7 @@
 - 날짜: 2026-12-06
 - 출처: [5·6일차 추가 세트](../questions/day5-6-extra.md#more) Z18
 - 도메인: 4
-- 다시 맞혔나: ☐ 1회 ☐ 2회
+- 다시 맞혔나: ☑ 1회 (도메인 4 블록) ☐ 2회
 
 ## 문제
 **Z18.** 여러 계정의 1년치 비용을 시간 단위로 가장 상세하게 받아 분석하려면? A. Cost Explorer / B. CUR / C. Budgets / D. Pricing Calculator

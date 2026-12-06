@@ -3,7 +3,7 @@
 - 날짜: 2026-12-06
 - 출처: [5·6일차 추가 세트](../questions/day5-6-extra.md#more) Z19
 - 도메인: 4
-- 다시 맞혔나: ☐ 1회 ☐ 2회
+- 다시 맞혔나: ☑ 1회 (도메인 4 블록) ☐ 2회
 
 ## 문제
 **Z19.** 전담 TAM은 없지만 TAM 풀과 비즈니스 크리티컬 30분 응답을 주는 플랜은? A. Developer / B. Business / C. Enterprise On-Ramp / D. Enterprise

@@ -3,7 +3,7 @@
 - 날짜: 2026-12-06
 - 출처: [5·6일차 추가 세트](../questions/day5-6-extra.md#more) Z10
 - 도메인: 2
-- 다시 맞혔나: ☐ 1회 ☐ 2회
+- 다시 맞혔나: ☑ 1회 (라운드 1, 도메인 2 블록) ☐ 2회
 
 ## 문제
 **Z10.** 우리 회사 규정 준수 감사를 위해 AWS 사용 증거를 자동으로 모으려면? A. Artifact / B. Audit Manager / C. Config / D. CloudTrail

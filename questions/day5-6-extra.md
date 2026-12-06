@@ -17,7 +17,9 @@
 | 세트 P (EC2 요금 모델 집중) | [P1~P10](#more) | 6 / 10 |
 | 세트 R (P 오답 재출제) | [R1~R8](#more) | 7 / 8 |
 | 미니 모의고사 2 | [Z1~Z20](#more) | 11 / 20 |
-| **전체** | | **94 / 132 (71%)** |
+| 6문제 라운드 1~4 (짝 연습) | [라운드](#rounds) | 19 / 24 |
+| 도메인별 집중 (1→2→3→4) | [도메인 블록](#rounds) | **52 / 54 (96%)** |
+| **전체** | | **165 / 210 (79%)** |
 
 ---
 
@@ -268,3 +270,37 @@
 | Z 11/20 | Z1 B · Z2 A · Z3 A · Z4 A · Z5 B · Z6 A · Z7 A · Z8 D · Z9 B · Z10 B · Z11 B · Z12 B · Z13 B · Z14 B · Z15 B · Z16 B · Z17 A,C · Z18 B · Z19 C · Z20 B | Z9 Detective · Z10 Audit Manager · Z11 NAT · Z14 Polly · Z16 SNS · Z17 Lambda·DynamoDB (EMR 아님) · Z18 CUR · Z19 On-Ramp · Z20 전용 인스턴스 |
 
 EC2 요금 모델 고르는 순서 (숙소 비유): ① AWS가 뺏어 가도 되나? → 스팟(땡처리 빈방) ② 라이선스·코어·소켓? → 전용 호스트(건물 통째), 공유만 안 하면 됨 → 전용 인스턴스 ③ 1년 이상 꾸준? → 유형 고정 RI(장기 계약), 유연·Lambda·Fargate는 Savings Plans("매달 얼마 쓸게") ④ 나머지 → 온디맨드(호텔 정가, 아무도 안 쫓아냄)
+
+---
+
+<a id="rounds"></a>
+## 6문제 라운드 (12/06 11:02 ~ 11:35, 음성으로 답함)
+
+한 번에 6문제, 채점할 때 문제를 다시 적는 방식. 문제 전문은 수업 대화에 있어요.
+
+| 묶음 | 점수 | 틀린 것 / 헷갈린 것 |
+|---|---|---|
+| 라운드 1 (짝 재출제) | 5/6 | 퍼블릭 웹 서버가 인터넷 요청 받기 = **인터넷 게이트웨이** (Direct Connect 고름) |
+| 라운드 2 | 4/6 | 서버리스 2개(1개만 들어감, 음성) · 랜딩 존 자동 세팅 = **Control Tower** (Organizations 고름) |
+| 라운드 3 | 4/6 | 서버리스 2개(EC2 들어감) · SSO 여러 계정 = **IAM Identity Center** (Organizations 고름) |
+| 라운드 4 | 6/6 | |
+| 도메인 1 (1) | 5/6 | 재설계·마이크로서비스 = **Refactor** (Replatform 고름) |
+| 도메인 1 (2) | 6/6 | |
+| 도메인 2 (1) | 6/6 | |
+| 도메인 2 (2) Trusted Advisor 구분 | 6/6 | |
+| 도메인 3 (1) 분석·AI | 6/6 | |
+| 도메인 3 (2) 컴퓨팅·트래픽 | 6/6 | |
+| 도메인 3 (3) | 6/6 | |
+| 도메인 4 (1) | 5/6 | ML로 이상 지출 감지 = **Cost Anomaly Detection** (Budgets 고름) · 전용 인스턴스 드디어 정답 |
+| 도메인 4 (2) | 6/6 | |
+
+이날 배운 구분:
+- 연결 4가지: IGW(정문, 인터넷 사용자 ↔ VPC) · NAT(나가기만) · Site-to-Site VPN(회사 ↔ AWS, 인터넷 위 암호화, 빠르고 저렴) · Direct Connect(회사 ↔ AWS 전용선, 몇 주, 일관된 성능)
+- Organizations(계정 묶기: 통합 결제·SCP) · Control Tower(랜딩 존 자동 세팅·가드레일) · IAM Identity Center(SSO, 한 번 로그인으로 여러 계정)
+- CloudFront(캐시) vs Global Accelerator(캐시 X, UDP, 고정 IP)
+- Trusted Advisor(건강검진 추천: 비용·성능·보안·내결함성·**서비스 한도(개수)**) vs Security Hub(보안 결과 모아 보기) vs Config(설정 일기장)
+- 분석 흐름: Kinesis(실시간 수집) → Glue(ETL·카탈로그) → Redshift/Athena/EMR → QuickSight
+- Beanstalk(가게 차리기 대행, 24시간 영업) vs Lambda(출장 요리사, 이벤트 때만, 최대 15분) vs Lightsail(원룸 월세, 고정 월 요금) vs Batch(15분 넘는 대량 작업)
+- Standard RI(특정 방 예약) vs Compute Savings Plans(금액 약정 멤버십, 유형·리전·Lambda·Fargate 자유) · Convertible RI(교환 가능, 할인 작음)
+- Budgets(내가 정한 금액) vs Cost Anomaly Detection(ML이 평소와 다른 지출 감지)
+- 데이터 전송: 들어오는 건 무료, 나가는 건 유료 · TAM = 전담 기술 매니저 (Enterprise 전담, On-Ramp 풀)

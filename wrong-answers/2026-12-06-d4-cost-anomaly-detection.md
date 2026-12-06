@@ -3,7 +3,7 @@
 - 날짜: 2026-12-06
 - 출처: [5·6일차 모의고사](../questions/day5-6-extra.md#mock) M28
 - 도메인: 4
-- 다시 맞혔나: ☐ 1회 ☐ 2회
+- 다시 맞혔나: ☑ 1회 (도메인 4 블록 (2)-1) ☐ 2회 · 도메인 4 블록 (1)-1에서 또 Budgets 고름
 
 ## 문제
 **M28.** 비용이 평소보다 갑자기 튀면 ML로 감지해 알려주는 것은? A. Budgets / B. Cost Anomaly Detection / C. Cost Explorer / D. Pricing Calculator
