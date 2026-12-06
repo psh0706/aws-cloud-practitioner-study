@@ -165,6 +165,7 @@
 관련 오답:
 - [MySQL → RDS는 Replatform](../wrong-answers/2026-11-29-d1-rehost-vs-replatform.md)
 - [운영 중인 DB 이전은 DMS](../wrong-answers/2026-11-29-d1-dms-vs-snowball.md)
+- [대용량 + 느린 인터넷은 Snowball (Direct Connect 아님)](../wrong-answers/2026-12-05-d1-snowball-vs-direct-connect.md)
 
 ---
 
