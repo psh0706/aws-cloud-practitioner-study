@@ -10,8 +10,6 @@
 |---|---|
 | 시험 | AWS Certified Cloud Practitioner (CLF-C02) |
 | 응시일 | 2026-12-06 |
-| 점수 | **764 / 1000** (합격선 700) |
-| 도메인별 | 4개 도메인 모두 **역량 충족** |
 | 인증서 | [certification/AWS-Certified-Cloud-Practitioner-certificate.pdf](certification/AWS-Certified-Cloud-Practitioner-certificate.pdf) |
 | 유효 기간 | 2026-12-06 ~ 2029-12-06 |
 | Credly 배지 | [Credly에서 검증하기](https://www.credly.com/badges/9f5350a8-36b6-41a2-bbd1-51ad2333bc52/public_url) |
