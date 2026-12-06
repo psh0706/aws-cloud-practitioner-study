@@ -1,5 +1,22 @@
 # AWS Certified Cloud Practitioner (CLF-C02) 공부 기록
 
+## 🎉 합격 (2026-12-06)
+
+<p align="center">
+  <img src="certification/aws-certified-cloud-practitioner-badge.png" alt="AWS Certified Cloud Practitioner 배지" width="160">
+</p>
+
+| 항목 | 결과 |
+|---|---|
+| 시험 | AWS Certified Cloud Practitioner (CLF-C02) |
+| 응시일 | 2026-12-06 |
+| 점수 | **764 / 1000** (합격선 700) |
+| 도메인별 | 4개 도메인 모두 **역량 충족** |
+| 인증서 | [certification/AWS-Certified-Cloud-Practitioner-certificate.pdf](certification/AWS-Certified-Cloud-Practitioner-certificate.pdf) |
+| 유효 기간 | 2026-12-06 ~ 2029-12-06 |
+| Credly 배지 | <!-- CREDLY_URL: 아래 괄호 안 주소를 Credly 배지 링크로 바꾸기 --> [Credly에서 보기](https://www.credly.com/) _(링크 추가 예정)_ |
+
+
 - 시험일: **2026-12-06 (일)**
 - 기간: 7일 (2026-11-29 ~ 12-05), 하루 2~3시간
 - **시험 직전 최종 암기본: [final/CLF-C02-final-cheatsheet.pdf](final/CLF-C02-final-cheatsheet.pdf)**
@@ -27,6 +44,7 @@ aws-clf-c02-study/
 │   ├── day2-3-extra.md     ← 2·3일차 수업 문제 + D23-01~12
 │   ├── day4-extra.md       ← 4일차 수업 문제 + D4-01~12
 │   └── day5-6-extra.md     ← 5·6일차 수업 문제 + 모의고사 M1~M30
+├── certification/          ← 합격 배지·인증서 PDF
 ├── wrong-answers/          ← 오답노트 (틀린 문제 1개 = 1파일)
 │   └── README.md           ← 오답 목록 (인덱스)
 └── templates/              ← 새 파일 만들 때 복사해서 쓰기
